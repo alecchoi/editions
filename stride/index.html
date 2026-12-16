@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stride — Race time lab · Alec Choi</title>
+<meta name="description" content="Explore simulated training histories and race predictions. Compare gradient boosting with simple baselines.">
+<link rel="stylesheet" href="style.css"><script defer src="lab.js"></script>
+</head><body>
+<header><a href="../alec/">← Alec Choi</a><nav><a href="#report">Model results</a><a href="https://github.com/alecchoi/editions/tree/main/stride">Source <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16"><path d="M1 15L15 1M2 1H15V14" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></nav></header>
+<main>
+<div class="mast"><h1><svg viewBox="0 0 64 44" aria-hidden="true"><path d="M0 42 23 2H34L11 42ZM16 42 39 2H50L27 42ZM32 42 55 2H64L43 42Z"/></svg>Stride</h1><span>Machine learning &nbsp; / &nbsp; Running</span></div>
+<p class="notice">Synthetic data · Explore a fictional runner’s race times. This model hasn’t been validated on real runners.</p>
+<div id="loading" role="status">Loading the models…</div>
+<div id="lab" hidden>
+<div class="top">
+<section class="hero">
+<svg id="track" viewBox="0 0 400 400" aria-hidden="true"></svg>
+<div class="tabs" aria-label="Race distance"><button aria-pressed="true">5K</button><button aria-pressed="false">10K</button><button aria-pressed="false">Half marathon</button></div>
+<div class="forecast" aria-live="polite">
+<small>Estimated finish</small><output id="finish"></output>
+<span id="split"></span></div>
+<div class="range"><small>90% prediction interval</small><strong id="band"></strong></div>
+</section>
+<section class="panel">
+<div class="line"><h2>Try a scenario</h2><button id="reset">Reset</button></div>
+<p>Adjust four-week averages to see how the model responds.</p>
+<label for="volume">Weekly distance <output id="v"></output></label>
+<input id="volume" type="range" min="15" max="70" step="1">
+<label for="pace">Training pace <output id="p"></output></label>
+<input id="pace" type="range" min="270" max="420" step="1">
+<label for="long">Longest run per week <output id="l"></output></label>
+<input id="long" type="range" min="4" max="32" step="1">
+<p id="change" role="status"></p>
+</section></div>
+<section class="history panel">
+<div class="line"><h2>Training log</h2><div class="tabs"><button aria-pressed="true">Distance</button><button aria-pressed="false">Pace</button></div></div>
+<p>12 weeks of sample runs. Choose a week to inspect it. The last four weeks set the starting values.</p>
+<div id="bars"></div><div class="line"><span id="week"></span><small>Final four in blue</small></div>
+</section>
+<section id="report">
+<div class="line"><h2>How did it do?</h2><b id="race"></b></div>
+<p>Mean absolute error across 400 unseen simulated races. Lower is better.</p>
+<div class="grids">
+<div class="panel"><h3>Average error in seconds</h3><div id="bench"></div><p id="gain"></p></div>
+<div class="panel"><h3>Feature importance</h3><div id="importance"></div><p>Added error in seconds when each input is shuffled separately. Correlated inputs can mask each other.</p></div>
+</div>
+<div class="panel scatter">
+<div><h3>Predicted vs. simulated finish</h3><p>Each dot is one test race. Dots above the diagonal are slower predictions than the simulated result. Both axes use minutes.</p><p id="coverage"></p></div>
+<svg viewBox="0 0 360 245" id="plot" role="img" aria-label="Scatterplot of test predictions and simulated outcomes"></svg>
+</div>
+<details><summary>How the experiment works</summary>
+<p>Python generates 2,400 fictional runners with 12 weeks of training each. Race times depend on simulated pace, volume, endurance and random noise. The model sees only the final four weeks’ average distance, pace and longest weekly run.</p>
+<p>For each race distance, the first 32 simulated event weeks train the models (1,600 runners). The next eight weeks calibrate the interval (400). The last eight test performance (400). Each runner appears in just one group.</p>
+<p>The dashboard runs 85 depth-three regression trees in your browser. The interval adds and subtracts the 361st smallest absolute calibration error, rounded up to a second. Coverage is measured across the test set. It isn’t a personal guarantee.</p>
+<p>Changing an input explores associations in a simulation. It can’t tell you how changing your training will affect your fitness. Real-world validation would require consented training logs and race results.</p>
+<a href="https://github.com/alecchoi/editions/blob/main/stride/train.py">Read the training code <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16"><path d="M1 15L15 1M2 1H15V14" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></details>
+</section></div></main>
+<footer><a href="../alec/">Alec Choi</a><a href="../">Editions <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16"><path d="M1 15L15 1M2 1H15V14" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></footer>
+</body></html>
