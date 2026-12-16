@@ -26,7 +26,7 @@ h1 span,.intro a,.num,.out{color:var(--accent)}
 small,.num,.caption,footer,output{font:12px 'Courier New',monospace;letter-spacing:.03em}
 .caption{display:flex;justify-content:space-between;padding:13px 2px;color:#282828;font-size:10px}
 .stamp{position:absolute;width:45%;left:-24%;bottom:4%;transform:rotate(-20deg);color:var(--accent)}
-.columns{display:grid;grid-template-columns:1.45fr 1fr;gap:7%}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:5%}
 .title{border-top:1px solid #93938d;padding:20px 0 23px}
 h2{font:36px/1.1 Book;letter-spacing:-.065em}
 .title a{font-size:14px}
@@ -72,49 +72,23 @@ h2{font-size:31px}strong{font-size:18px}.title{padding:16px 0}
 .hero>div{min-width:0}
 .run img{background:#ff5329;object-fit:contain}
 @media(max-width:480px){.hero .intro{margin-top:17vw}.social{font-size:14px}}
-</style><link rel="stylesheet" href="demos.css">
+.columns{margin-bottom:54px}.fit{padding:14px 5%;background:#e8e4da}.fit img{width:min(100%,372px);height:auto;object-fit:contain;box-shadow:0 6px 16px #241d1525;transition:transform .4s}.fit:hover img{transform:scale(1.04)}
+@media(max-width:760px){.fit{height:auto}.fit img{width:100%}}
+</style>
 <header id="top"><a class="logo" href="#top" aria-label="Home"><svg viewBox="0 0 62 34" fill="none" stroke="#1847d5" stroke-width="3"><rect x="2" y="2" width="58" height="30" rx="15"/><rect x="8" y="8" width="46" height="18" rx="9"/><rect x="14" y="14" width="34" height="6" rx="3"/></svg><span>New Jersey</span></a>
-<nav><a href="#projects">Projects</a><a href="#running">Running</a><a href="#editions">Editions</a><a href="https://github.com/alecchoi">GitHub <svg aria-hidden="true" style="width:.75em;height:.75em" viewBox="0 0 16 16"><path d="M1 15L15 1M2 1H15V14" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></nav></header>
+<nav><a href="#fit">Fit Ledger</a><a href="#editions">Editions</a><a href="https://github.com/alecchoi">GitHub <svg aria-hidden="true" style="width:.75em;height:.75em" viewBox="0 0 16 16"><path d="M1 15L15 1M2 1H15V14" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></nav></header>
 <main>
 <section class="hero"><div><h1>Alec Choi<span>.</span></h1>
-<p class="intro">I’m building <b>Fit Ledger</b>, a running apparel catalog where runners can share how their gear fits.</p><div class="social"><a href="Alec-Choi-Resume.pdf">Résumé PDF</a><a href="https://www.linkedin.com/in/alecchoi/">LinkedIn</a><a href="https://github.com/alecchoi">GitHub</a></div></div>
-<a class="print" href="#running"><img src="blocks.webp" alt="Runner’s shoes at the starting blocks"><div class="caption">NEGATIVE SPLIT <span>ED. 01</span></div>
+<p class="intro">I run, build software, and experiment with web design. Right now I’m building <a href="https://fitledger.run/">Fit Ledger</a>.</p><div class="social"><a href="Alec-Choi-Resume.pdf?v=2">Résumé PDF</a><a href="https://www.linkedin.com/in/alecchoi/">LinkedIn</a><a href="https://github.com/alecchoi">GitHub</a></div></div>
+<a class="print" href="https://fitledger.run/"><img src="blocks.webp" alt="Runner’s shoes at the starting blocks"><div class="caption">NEGATIVE SPLIT <span>ED. 01</span></div>
 <svg class="stamp" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="arc" d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1 -72 0"/></defs><circle cx="50" cy="50" r="48" stroke="currentColor" fill="#f8f7f1" stroke-width="2"/><text font-family="DM" font-weight="700" font-size="11" fill="currentColor"><textPath href="#arc" textLength="225">NEW JERSEY • RUNNING • NEW JERSEY • </textPath></text><path d="M21 59L40 38H51L32 59ZM37 59L56 38H67L48 59ZM53 59L72 38H83L64 59Z" fill="currentColor"/></svg></a>
 </section>
-<div class="columns"><section id="projects"><div class="title"><h2>Selected projects</h2><a href="https://github.com/alecchoi?tab=repositories">All repos <svg aria-hidden="true" style="width:.75em;height:.75em" viewBox="0 0 16 16"><path d="M1 15L15 1M2 1H15V14" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
-<div class="row"><button class="launch" data-demo="0"><svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" fill="#222c5c"/><path d="M28 11A17 17 0 1 0 45 32Q24 35 28 11" fill="#dddfff"/><path d="M38 10L40 17L46 19L40 21L38 27L36 21L30 19L36 17Z" fill="white"/></svg><span class="copy"><strong>Sleep App</strong><span class="desc">A native iPhone app with a hold-to-breathe exercise for winding down at night.</span></span><span class="play">Try it</span></button><a class="src" aria-label="View Sleep App source" href="https://github.com/alecchoi/sleep-app">Code</a></div>
-<div class="row"><button class="launch" data-demo="1"><svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" fill="#e1eadb"/><path d="M12 22V12H22M34 12H44V22M44 34V44H34M22 44H12V34" fill="none" stroke="#18482e" stroke-width="3"/><circle cx="28" cy="28" r="9" fill="#18482e"/></svg><span class="copy"><strong>Object Detection</strong><span class="desc">A Colab notebook for comparing how TensorFlow models identify objects in an image.</span></span><span class="play">Try it</span></button><a class="src" aria-label="View Object Detection source" href="https://github.com/alecchoi/AI-Object-Detection">Code</a></div>
-<div class="row"><button class="launch" data-demo="2"><svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" fill="#f9debc"/><path d="M13 40V29M23 40V20M33 40V25M43 40V12" stroke="#a34213" stroke-width="6"/></svg><span class="copy"><strong>Car Deal Predictor</strong><span class="desc">A random forest in R that classifies car deals as good, neutral or poor.</span></span><span class="play">Try it</span></button><a class="src" aria-label="View Car Deal Predictor source" href="https://github.com/alecchoi/Prediction-Challenge-4">Code</a></div>
-</section>
+<div class="columns">
+<section id="fit"><div class="title"><h2>Fit Ledger</h2><a href="https://fitledger.run/">Visit site <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16"><path d="M1 15L15 1M2 1H15V14" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+<a class="deck fit" href="https://fitledger.run/"><img src="fit.webp" alt="Browse the running gear catalog on Fit Ledger"></a>
+<p class="info">A community fit guide for running gear. Look up a specific model and compare notes from runners who’ve worn it.</p></section>
 <section id="editions"><div class="title"><h2>Editions</h2><a href="https://alecchoi.github.io/editions/">Visit site <svg aria-hidden="true" style="width:.75em;height:.75em" viewBox="0 0 16 16"><path d="M1 15L15 1M2 1H15V14" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
 <a class="deck" href="https://alecchoi.github.io/editions/" aria-label="Explore Editions"><span class="card">Anthesis</span><span class="card">Negative Split</span><span class="card">Strata</span></a>
 <p class="info">My sketchbook for the web. Eight experiments with scrolling, sound and typography.</p></section></div>
-<section id="running"><div class="title"><h2>Running</h2><a href="https://alecchoi.github.io/editions/negative-split/">Negative Split <svg aria-hidden="true" style="width:.75em;height:.75em" viewBox="0 0 16 16"><path d="M1 15L15 1M2 1H15V14" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div><div class="run"><img src="negative-split.svg" alt="Sweeping track lines from Negative Split"><div><strong>What’s my 5K time at this pace?</strong><p class="info">Slide to try a mile pace and see the equivalent finish time at a steady pace.</p><div class="controls"><label for="pace">Pace per mile</label><output id="per" for="pace"></output></div><input id="pace" type="range" min="270" max="900" step="5" value="480"><div class="controls">5K finish <output id="finish" for="pace"></output></div></div></div></section>
 </main><footer><span>Alec Choi · New Jersey</span><a href="#top">Back to top <span aria-hidden="true">^</span></a></footer>
-<script>
-const clock=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
-const pace=document.querySelector('#pace')
-pace.oninput=()=>{document.querySelector('#per').value=clock(+pace.value);document.querySelector('#finish').value=clock(Math.round(pace.value*5/1.609344))}
-pace.oninput()
-</script>
-<dialog aria-labelledby="demoTitle">
-<button class="close" aria-label="Close demo">×</button>
-<small>INTERACTIVE PREVIEW</small><h2 id="demoTitle"></h2>
-<section hidden>
-<p>Try a short version of the iPhone app’s guided breathing. Hold the circle to begin. Release anytime to pause.</p>
-<button id="orb">Hold to start</button>
-<div class="tools"><output id="elapsed">0 / 30 seconds</output><button id="restart">Reset</button></div>
-</section>
-<section hidden>
-<p>Try a TensorFlow.js model on the sample or choose a photo. Processing stays on this device.</p>
-<canvas width="550" height="650" aria-label="Object detection preview"></canvas>
-<p id="status" role="status">First run downloads an 18 MB model.</p>
-<div class="tools"><button id="detect">Detect objects</button><label class="choose">Choose photo<input type="file" accept="image/*" id="photo"></label></div>
-</section>
-<section hidden>
-<p>Can you predict how the R model rated this listing? Try a guess, then compare it with the saved model result.</p>
-<div class="listing"><small>DUBAI · SAMPLE LISTING</small><h3 id="model"></h3><div id="stats"></div></div>
-<div class="tools" id="choices"><button>Good</button><button>Neutral</button><button>Poor</button></div>
-<p role="status" id="verdict"></p><button id="next">Next listing →</button>
-</section>
-</dialog><script src="demos.js?v=2"></script></html>
+</html>
