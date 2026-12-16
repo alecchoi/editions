@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stride — Marathon experiment · Alec Choi</title>
+<meta name="description" content="Explore training data and equivalent running times. Compare gradient boosting with simple baselines.">
+<link rel="stylesheet" href="../style.css?v=4"><script defer src="demo.js"></script>
+</head><body>
+<header><a href="../../alec/">← Alec Choi</a><nav><a href="#report">Method</a><a href="https://github.com/alecchoi/editions/tree/main/stride/linked">Source <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16"><path d="M1 15L15 1M2 1H15V14" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></nav></header>
+<main>
+<div class="mast"><h1><svg viewBox="0 0 64 44" aria-hidden="true"><path d="M0 42 23 2H34L11 42ZM16 42 39 2H50L27 42ZM32 42 55 2H64L43 42Z"/></svg>Stride</h1><div class="units" role="group" aria-label="Distance units"><button data-unit="mi" aria-label="Miles">mi</button><button data-unit="km" aria-label="Kilometers">km</button></div></div>
+<div class="modes"><a href="../">Race times</a><a href="./" aria-current="page">Marathon + HR</a><a href="../efforts.html">Training logs</a></div>
+<p class="notice"><b>Exploratory model · Marathon only.</b> This study links Garmin training summaries to reported marathon times. Official timing and performance on new runners are unverified.</p>
+<p id="loading" role="status">Loading model…</p>
+<div id="lab" hidden><div class="top">
+<section class="hero"><svg id="track" viewBox="0 0 400 400" aria-hidden="true"></svg>
+<small>Stride / Research preview</small>
+<div class="forecast" aria-live="polite"><small>Model output</small><output id="finish"></output><span id="split"></span></div>
+<div class="range"><small>Training dataset</small><strong>100 rows · 16 participants</strong></div></section>
+<section class="panel"><div class="line"><h2>Six-month profile</h2><button id="reset">Reset</button></div>
+<p>Explore a sample profile. Values stay in your browser.</p><div id="inputs"></div></section></div>
+<section id="report" class="panel"><h2>What did the model learn?</h2>
+<p>One ridge regression combines distance, longest run, speed, average heart rate and cadence. Sliders start at the study medians and span the middle 90% of each input.</p>
+<p>The study’s example uses six months of training. The released rows lack dates, runner IDs and timing-provider records. We cannot check each training window, verify chip times or keep each participant entirely out of training during evaluation.</p>
+<p>Moving a slider reveals a statistical association. It does not show how changing your running form or effort would change your finish time. This experiment is separate from the main race model.</p>
+<p>Adapted from <a href="https://doi.org/10.5281/zenodo.19394056">Gintoro’s Garmin study</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://github.com/alecchoi/editions/tree/main/stride/linked">Inspect the model</a></p></section></div></main></body></html>
