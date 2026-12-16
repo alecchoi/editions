@@ -1,59 +1,59 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stride — Running time lab · Alec Choi</title>
+<title>Stride — Race time lab · Alec Choi</title>
 <meta name="description" content="Explore training data and equivalent running times. Compare gradient boosting with simple baselines.">
-<link rel="stylesheet" href="style.css?v=3"><script defer src="lab.js?v=3"></script>
+<link rel="stylesheet" href="style.css?v=4"><script defer src="race.js"></script>
 </head><body>
 <header><a href="../alec/">← Alec Choi</a><nav><a href="#report">Model results</a><a href="https://github.com/alecchoi/editions/tree/main/stride">Source <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16"><path d="M1 15L15 1M2 1H15V14" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></nav></header>
 <main>
 <div class="mast"><h1><svg viewBox="0 0 64 44" aria-hidden="true"><path d="M0 42 23 2H34L11 42ZM16 42 39 2H50L27 42ZM32 42 55 2H64L43 42Z"/></svg>Stride</h1><div class="units" role="group" aria-label="Distance units"><button data-unit="mi" aria-label="Miles">mi</button><button data-unit="km" aria-label="Kilometers">km</button></div></div>
-<p class="notice"><a href="https://www.kaggle.com/datasets/mexwell/long-distance-running-dataset">Public running data · 2019</a> &nbsp; Estimates reflect recorded daily efforts, including training runs. Official race times may differ.</p>
-<div id="loading" role="status">Loading the models…</div>
+<div class="modes"><a href="./" aria-current="page">Race times</a><a href="#wear">HR &amp; cadence</a><a href="efforts.html">Training logs</a></div>
+<p class="notice">Real, self-reported race results · Estimate an equivalent time at another distance using a known result and training habits.</p>
+<div id="loading" role="status">Loading race model…</div>
 <div id="lab" hidden>
 <div class="top">
 <section class="hero">
 <svg id="track" viewBox="0 0 400 400" aria-hidden="true"></svg>
-<div class="tabs" aria-label="Run distance"><button aria-pressed="true">5K</button><button aria-pressed="false">10K</button><button aria-pressed="false">Half marathon</button></div>
-<div class="forecast" aria-live="polite">
-<small>Estimated run time</small><output id="finish"></output>
-<span id="split"></span></div>
-<div class="range"><small>90% prediction interval</small><strong id="band"></strong></div>
+<div class="tabs targets" role="group" aria-label="Target distance"><button>5K</button><button>10K</button><button>Half</button><button>Marathon</button></div>
+<div class="forecast" aria-live="polite"><small>Equivalent race time</small><output id="finish"></output><span id="split"></span></div>
+<div class="range"><small>Average test error</small><strong id="err"></strong></div>
 </section>
 <section class="panel">
-<div class="line"><h2>Try a scenario</h2><button id="reset">Reset</button></div>
-<p>Adjust four-week averages to see how the model responds.</p>
-<label for="volume">Weekly distance <output id="v"></output></label>
-<input id="volume" type="range" min="15" max="70" step="1">
-<label for="pace">Training pace <output id="p"></output></label>
-<input id="pace" type="range" min="270" max="420" step="1">
-<label for="long">Longest day per week <output id="l"></output></label>
-<input id="long" type="range" min="4" max="32" step="1">
-<p id="change" role="status"></p>
-</section></div>
-<section class="history panel">
-<div class="line"><h2>Training reference</h2><div class="tabs"><button aria-pressed="true">Distance</button><button aria-pressed="false">Pace</button></div></div>
-<p>Weekly medians for 6,336 runners before a 5K-distance day. The last four weeks set the starting values for all distances. Select a week to inspect it.</p>
-<div id="bars"></div><div class="line"><span id="week"></span><small>Final four in blue</small></div>
+<div class="line"><h2>Your training</h2><button id="reset">Reset</button></div>
+<label for="time"><span id="ref">Known race time</span><output id="timeVal"></output></label>
+<input id="time" type="range" step="5">
+<label for="volume">Typical week <output id="vol"></output></label>
+<input id="volume" type="range" min="5" max="75" step="1" value="30">
+<label for="peak">Peak week <output id="max"></output></label>
+<input id="peak" type="range" min="5" max="100" step="1" value="40">
+<div class="checks"><label><input id="tempo" type="checkbox" checked> Tempo runs most weeks</label>
+<label><input id="speed" type="checkbox"> Intervals, sprints or hills most weeks</label></div>
 </section>
+</div>
 <section id="report">
-<div class="line"><h2>How did it do?</h2><b id="race"></b></div>
-<p>Mean absolute error across <span id="size"></span> held-out runners. Lower is better.</p>
-<div class="grids">
-<div class="panel"><h3>Average error in seconds</h3><div id="bench"></div><p id="gain"></p></div>
-<div class="panel"><h3>Feature importance</h3><div id="importance"></div><p>Added error in seconds when each input is shuffled separately. Correlated inputs can mask each other.</p></div>
-</div>
-<div class="panel scatter">
-<div><h3>Predicted vs. recorded time</h3><p>Larger dots represent more runners. Predictions above the diagonal were slower than recorded times. Both axes are rounded to minutes.</p><p id="coverage"></p></div>
-<svg viewBox="0 0 360 245" id="plot" role="img" aria-label="Scatterplot of test predictions and recorded times"></svg>
-</div>
-<details><summary>How the experiment works</summary>
-<p>Daily totals come from <a href="https://www.kaggle.com/datasets/mexwell/long-distance-running-dataset">mexwell’s Long Distance Running Dataset</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Stride filters and aggregates the 2019 data. No runner identifiers are shown.</p>
-<p>The target is the time implied by a day’s pace when its total distance was within 2% of the selected distance. A day may include multiple outings, easy runs or races. The dataset doesn’t distinguish them.</p>
-<p>Features use only the preceding 28 days, with at least eight active days. Pace is total time divided by total distance. Weekly distance and the longest day in each week are averaged over four weeks.</p>
+<div class="line"><h2>Does training history help?</h2><b id="race"></b></div>
 <p id="sample"></p>
-<p>Each estimate uses 85 boosted trees. The interval uses the 90th percentile of absolute calibration errors with a finite-sample correction. Seasonal changes and unusual inputs can reduce coverage. This is a population estimate, not a training prescription.</p>
-<a href="https://github.com/alecchoi/editions/blob/main/stride/train.py">Read the training code <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16"><path d="M1 15L15 1M2 1H15V14" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></details>
-</section></div></main>
-<footer><a href="../alec/">Alec Choi</a><a href="../">Editions <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16"><path d="M1 15L15 1M2 1H15V14" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></footer>
-</body></html>
+<div class="grids">
+<div class="panel"><h3>Average absolute error</h3><div id="bench"></div><p id="gain"></p></div>
+<div class="panel"><h3>What counts as a result?</h3>
+<p>Runners reported their own finish times and training habits in a survey. These are race results, not ordinary workouts. The study does not independently verify each finish or establish which race came first.</p>
+<p>The model compares performances across distances. It cannot forecast a future personal best or tell you what changing your training will do.</p>
+<p><a href="https://doi.org/10.1186/s13102-016-0052-y">Read the study</a> · <a href="https://doi.org/10.6084/m9.figshare.c.3636602_D1.v1">Race data</a></p></div>
+</div>
+<details><summary>Training and validation</summary>
+<p>Vickers and Vertosick surveyed 2,303 runners. Stride selects respondents who reported both distances, positive typical mileage, a peak week at least as large as their typical week and a study group. Each comparison fits on groups 1 and 2 and evaluates on group 3. No runner appears on both sides within a model.</p>
+<p>The baseline uses the Riegel formula with exponent 1.06. Ridge regression adjusts its log time ratio using a known race time, weekly mileage, peak-to-typical mileage ratio, and two workout indicators. The middle benchmark uses only the known time for that adjustment. Reported errors are group averages, not individual uncertainty bounds.</p>
+<p>Adapted from <a href="https://doi.org/10.6084/m9.figshare.c.3636602_D1.v1">Vickers &amp; Vertosick, Additional file 2</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Only aggregate metrics and model coefficients are published here.</p>
+</details></section>
+<section class="panel" id="wear">
+<small>Separate experiment · Garmin</small><h2>Heart rate &amp; cadence</h2>
+<p>The race survey has no sensor readings. This separate model estimates the pace of a recorded run using the same run’s average heart rate and cadence. It uses one runner’s history and does not change the race estimate.</p>
+<div class="grids">
+<div><label for="hr">Average heart rate <output id="bpm"></output></label><input type="range" id="hr">
+<label for="cad">Cadence <output id="spm"></output></label><input type="range" id="cad">
+<div class="result"><small>Estimated session pace</small><output aria-live="polite" id="sensor"></output></div></div>
+<div><h3>Average pace error</h3><div id="scores"></div><p id="wearTest"></p></div></div>
+<p><a href="https://www.kaggle.com/datasets/jeffreybraun/running-log-insight">Jeffrey Braun’s running log · CC0</a> · Sensor noise, device differences and individual variation limit generalization. Cadence is mechanically related to pace.</p></section>
+<footer><a href="../alec/">Alec Choi</a><a href="https://github.com/alecchoi/editions/blob/main/stride/race_train.py">Training code</a></footer>
+</div></main></body></html>
