@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alec Choi — Projects, running & Editions</title>
+<style>
+@font-face{font-family:DM;src:url(dm-sans-400-normal.woff2)}
+@font-face{font-family:DM;font-weight:700;src:url(dm-sans-700-normal.woff2)}
+@font-face{font-family:Book;src:url(bodoni-moda-400-normal.woff2)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;--ink:#1d211e;--accent:#1847d5;--line:#d5d4ca}
+body{margin:0 auto;width:min(88%,1100px);font:16px DM,sans-serif;background:#f8f7f1;color:var(--ink)}
+a{color:inherit;text-decoration:none}a:hover,nav a:hover,footer a:hover{color:var(--accent)}
+header,nav,footer,.row,.title,.controls{display:flex;align-items:center;justify-content:space-between}
+header{height:86px;border-bottom:1px solid var(--line);font-size:15px}
+nav{gap:32px}
+.logo{display:flex;align-items:center;gap:14px;font-weight:bold}
+.logo svg{width:53px;transform:skew(-22deg)}
+.hero{display:grid;grid-template-columns:1fr 35%;align-items:center;padding:56px 0 70px}
+h1,h2,p{margin:0}
+h1{font:clamp(90px,11vw,154px)/1.13 Book;letter-spacing:-.088em;margin-left:-.04em}
+h1 span,.intro a,.num,.out{color:var(--accent)}
+.intro{font-size:clamp(20px,2vw,26px);line-height:1.45;letter-spacing:-.035em;margin-top:22px;max-width:37ch}
+.intro a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.print{width:65%;max-width:228px;justify-self:center;position:relative;display:block;transform:rotate(7deg);background:white;box-shadow:0 10px 24px #40321425,0 1px 3px #40321442;padding:10px 10px 0;transition:.5s}
+.print:hover{transform:rotate(1deg) scale(1.05)}
+.print img{width:100%;aspect-ratio:1/1.12;object-fit:cover;display:block}
+.print:before{content:'';position:absolute;width:43%;height:28px;left:28%;top:-10px;background:#ded7bbba;transform:rotate(-13deg);clip-path:polygon(0 0,100% 0,98% 20%,100% 35%,97% 60%,100% 100%,0 100%,2% 73%,0 40%,2% 23%)}
+small,.num,.caption,footer,output{font:12px 'Courier New',monospace;letter-spacing:.03em}
+.caption{display:flex;justify-content:space-between;padding:13px 2px;color:#282828;font-size:10px}
+.stamp{position:absolute;width:45%;left:-24%;bottom:4%;transform:rotate(-20deg);color:var(--accent)}
+.columns{display:grid;grid-template-columns:1.45fr 1fr;gap:7%}
+.title{border-top:1px solid #93938d;padding:20px 0 23px}
+h2{font:36px/1.1 Book;letter-spacing:-.065em}
+.title a{font-size:14px}
+.row{border-top:1px solid var(--line);gap:18px;padding:22px 0;min-height:110px}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row div{flex:1}
+strong{font-size:21px;letter-spacing:-.045em}
+.row p,.info{font-size:16px;line-height:1.48;color:#51534f;letter-spacing:-.015em;margin-top:5px}
+.row>svg{width:56px;flex-shrink:0;border-radius:14px}
+.out{font:22px Arial;transition:transform .25s}
+a:hover .out{transform:translate(3px,-3px)}
+.deck{height:244px;display:grid;place-items:center;position:relative;background:#e8e7de;overflow:hidden}
+.card{position:absolute;aspect-ratio:1;width:42%;max-width:180px;box-shadow:0 5px 12px #1114;transition:transform .55s;display:grid;align-items:end;background-size:cover;padding:3%;font-size:clamp(18px,2vw,28px);font-weight:bold;letter-spacing:-.07em}
+.card:nth-child(1){background-color:#194528;background-image:url(anthesis.svg);color:#f6d2fb;transform:translateX(-40%) rotate(-14deg)}
+.card:nth-child(2){background-color:#ff5329;background-image:url(negative-split.svg);color:#161310;transform:translateX(40%) rotate(14deg)}
+.card:nth-child(3){background-color:#1b2928;background-image:url(strata.svg);color:#eeff56;transform:rotate(-4deg)}
+.deck:hover .card:first-child{transform:translateX(-56%) rotate(-20deg)}
+.deck:hover .card:nth-child(2){transform:translateX(56%) rotate(20deg)}
+.deck:hover .card:last-child{transform:translateY(-8%) rotate(4deg)}
+.info{margin-top:16px}
+#running{margin:72px 0}
+.run{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%}
+.run img{width:100%;height:275px;object-fit:cover}
+.controls{margin:22px 0}
+input{width:100%;accent-color:var(--accent)}
+output{font-size:20px;color:var(--accent);font-weight:bold}
+footer{padding:24px 0 40px;border-top:1px solid var(--line)}
+@media(max-width:760px){
+body{width:90%}header{height:66px;font-size:13px}nav{gap:14px}.logo svg{width:39px}.logo span{display:none}
+.hero{padding:44px 0 36px;grid-template-columns:65% 35%;position:relative}
+h1{font-size:14vw;line-height:1.3}
+.intro{font-size:18px;margin-top:16vw;width:90vw}
+.print{align-self:start;margin-top:-10px;width:80%;max-width:138px;padding:5px 5px 0}.caption{font-size:6px;padding:6px 0}.print:before{height:15px}
+.columns,.run{display:block}.row{gap:12px;padding:16px 0;min-height:96px}.row p,.info{font-size:15px}.row>svg{width:42px}
+h2{font-size:31px}strong{font-size:18px}.title{padding:16px 0}
+#editions,#running{margin:40px 0}.card{font-size:21px}.run img{height:190px}
+}
+@media(min-width:480px) and (max-width:760px){.intro{width:52vw}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.intro b{color:var(--accent)}
+.social{display:flex;gap:22px;margin-top:22px;width:max-content;font-size:15px;font-weight:bold}
+.social a{border-bottom:1px solid;padding-bottom:3px}
+.hero>div{min-width:0}
+.run img{background:#ff5329;object-fit:contain}
+@media(max-width:480px){.hero .intro{margin-top:17vw}.social{font-size:14px}}
+</style>
+<header id="top"><a class="logo" href="#top" aria-label="Home"><svg viewBox="0 0 62 34" fill="none" stroke="#1847d5" stroke-width="3"><rect x="2" y="2" width="58" height="30" rx="15"/><rect x="8" y="8" width="46" height="18" rx="9"/><rect x="14" y="14" width="34" height="6" rx="3"/></svg><span>New Jersey</span></a>
+<nav><a href="#projects">Projects</a><a href="#running">Running</a><a href="#editions">Editions</a><a href="https://github.com/alecchoi">GitHub <svg aria-hidden="true" style="width:.75em;height:.75em" viewBox="0 0 16 16"><path d="M1 15L15 1M2 1H15V14" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></nav></header>
+<main>
+<section class="hero"><div><h1>Alec Choi<span>.</span></h1>
+<p class="intro">I’m building <b>Fit Ledger</b>, a running apparel catalog where runners can share how their gear fits.</p><div class="social"><a href="resume.pdf">Résumé PDF</a><a href="https://www.linkedin.com/in/alecchoi/">LinkedIn</a><a href="https://github.com/alecchoi">GitHub</a></div></div>
+<a class="print" href="#running"><img src="blocks.webp" alt="Runner’s shoes at the starting blocks"><div class="caption">NEGATIVE SPLIT <span>ED. 01</span></div>
+<svg class="stamp" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="arc" d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1 -72 0"/></defs><circle cx="50" cy="50" r="48" stroke="currentColor" fill="#f8f7f1" stroke-width="2"/><text font-family="DM" font-weight="700" font-size="11" fill="currentColor"><textPath href="#arc" textLength="225">NEW JERSEY • RUNNING • NEW JERSEY • </textPath></text><path d="M21 59L40 38H51L32 59ZM37 59L56 38H67L48 59ZM53 59L72 38H83L64 59Z" fill="currentColor"/></svg></a>
+</section>
+<div class="columns"><section id="projects"><div class="title"><h2>Selected projects</h2><a href="https://github.com/alecchoi?tab=repositories">All repos <svg aria-hidden="true" style="width:.75em;height:.75em" viewBox="0 0 16 16"><path d="M1 15L15 1M2 1H15V14" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+<a class="row" href="https://github.com/alecchoi/sleep-app"><svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" fill="#222c5c"/><path d="M28 11A17 17 0 1 0 45 32Q24 35 28 11" fill="#dddfff"/><path d="M38 10L40 17L46 19L40 21L38 27L36 21L30 19L36 17Z" fill="white"/></svg><div><strong>Sleep App</strong><p>A native iPhone app with a hold-to-breathe exercise for winding down at night.</p></div><span class="out"><svg aria-hidden="true" style="width:.75em;height:.75em" viewBox="0 0 16 16"><path d="M1 15L15 1M2 1H15V14" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+<a class="row" href="https://github.com/alecchoi/AI-Object-Detection"><svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" fill="#e1eadb"/><path d="M12 22V12H22M34 12H44V22M44 34V44H34M22 44H12V34" fill="none" stroke="#18482e" stroke-width="3"/><circle cx="28" cy="28" r="9" fill="#18482e"/></svg><div><strong>Object Detection</strong><p>A Colab notebook for comparing how TensorFlow models identify objects in an image.</p></div><span class="out"><svg aria-hidden="true" style="width:.75em;height:.75em" viewBox="0 0 16 16"><path d="M1 15L15 1M2 1H15V14" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+<a class="row" href="https://github.com/alecchoi/Prediction-Challenge-4"><svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" fill="#f9debc"/><path d="M13 40V29M23 40V20M33 40V25M43 40V12" stroke="#a34213" stroke-width="6"/></svg><div><strong>Car Deal Predictor</strong><p>A random forest in R that classifies car deals as good, neutral or poor.</p></div><span class="out"><svg aria-hidden="true" style="width:.75em;height:.75em" viewBox="0 0 16 16"><path d="M1 15L15 1M2 1H15V14" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+</section>
+<section id="editions"><div class="title"><h2>Editions</h2><a href="https://alecchoi.github.io/editions/">Visit site <svg aria-hidden="true" style="width:.75em;height:.75em" viewBox="0 0 16 16"><path d="M1 15L15 1M2 1H15V14" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+<a class="deck" href="https://alecchoi.github.io/editions/" aria-label="Explore Editions"><span class="card">Anthesis</span><span class="card">Negative Split</span><span class="card">Strata</span></a>
+<p class="info">My sketchbook for the web. Eight experiments with scrolling, sound and typography.</p></section></div>
+<section id="running"><div class="title"><h2>Running</h2><a href="https://alecchoi.github.io/editions/negative-split/">Negative Split <svg aria-hidden="true" style="width:.75em;height:.75em" viewBox="0 0 16 16"><path d="M1 15L15 1M2 1H15V14" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div><div class="run"><img src="negative-split.svg" alt="Sweeping track lines from Negative Split"><div><strong>What’s my 5K time at this pace?</strong><p class="info">Slide to try a mile pace and see the equivalent finish time at a steady pace.</p><div class="controls"><label for="pace">Pace per mile</label><output id="per" for="pace"></output></div><input id="pace" type="range" min="270" max="900" step="5" value="480"><div class="controls">5K finish <output id="finish" for="pace"></output></div></div></div></section>
+</main><footer><span>Alec Choi · New Jersey</span><a href="#top">Back to top <span aria-hidden="true">^</span></a></footer>
+<script>
+const clock=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
+const pace=document.querySelector('#pace')
+pace.oninput=()=>{document.querySelector('#per').value=clock(+pace.value);document.querySelector('#finish').value=clock(Math.round(pace.value*5/1.609344))}
+pace.oninput()
+</script></html>
