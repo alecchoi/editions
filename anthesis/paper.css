@@ -1,0 +1,70 @@
+@font-face{font-family:Bloom;src:url('bloom.ttf') format('truetype');font-style:italic;font-display:swap}
+:root{--ink:#60112a;--edge:4vw}
+*{box-sizing:border-box}
+body{margin:0;height:485vh;background:#f8d7dc;color:var(--ink);font:500 14px/1.2 Arial,sans-serif;scrollbar-width:none}
+html{scrollbar-width:none}
+::-webkit-scrollbar{display:none}
+main,canvas,main:after{position:fixed;inset:0;width:100%;height:100%;overflow:hidden}
+main:after{content:'';background:url('fiber.svg');opacity:.14;pointer-events:none;mix-blend-mode:multiply}
+canvas{touch-action:pan-y pinch-zoom}
+header,footer{position:absolute;left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between}
+header{top:max(3vh,env(safe-area-inset-top))}
+footer{bottom:max(3vh,env(safe-area-inset-bottom))}
+svg{display:block}
+header a,button{background:none;color:inherit;font:inherit;letter-spacing:-.025em;border:none;cursor:pointer;text-decoration:none;padding:0;min-height:44px;display:inline-flex;align-items:center;gap:8px;transition:opacity .2s}
+button:hover,a:hover{opacity:.63}
+a span,.arr{font:23px Arial}
+.seal,nav{position:absolute;left:50%;transform:translateX(-50%)}
+.lens[aria-pressed=true] path{d:path('M15 15L22 22M6.5 10H13.5')}
+.act{position:absolute;left:var(--edge);top:49%;translate:0 -50%;pointer-events:none}
+.act.full{left:auto;right:var(--edge);text-align:right}
+.act.full,.act.end{opacity:0}
+.act p, time{margin:0;font:11px/1.35 'Courier New',monospace;text-transform:uppercase;letter-spacing:.095em}
+.act i{display:inline-block;width:38px;margin:0 6px;vertical-align:middle;border-top:1px solid}
+h1,h2,.act div{font:italic 16vw/1.15 Bloom,Georgia,serif;letter-spacing:-.08em;margin:0 0 .11em -.035em}
+h2{font-size:13.9vw}
+h1{margin-left:-.07em}
+.act div{font-size:clamp(23px,2.1vw,48px);letter-spacing:-.04em}
+.arr{display:grid;place-items:center;min-width:31px;height:31px;border-radius:50%;border:1px solid;font-size:17px}
+.advance{gap:12px}
+nav{display:flex;align-items:center;gap:6px}
+nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.2}
+nav button{padding:0 6px}
+.track{width:clamp(130px,21vw,420px);height:44px;display:grid;align-items:center}
+input{cursor:ew-resize;color:inherit;width:100%;height:44px;margin:0;background:linear-gradient(currentColor,currentColor) center / 100% 1px no-repeat;appearance:none;-webkit-appearance:none}
+input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:currentColor;width:10px;height:10px;border-radius:100%}
+input::-moz-range-thumb{background:currentColor;width:10px;height:10px;border:0;border-radius:100%}
+time{font-size:16px;letter-spacing:.045em}
+@media (max-aspect-ratio: 1/1){
+ :root{--edge:5.5vw}
+ .act,.act.full{width:100%;top:23.5%;left:0;right:auto;text-align:center}
+ h1,h2{font-size:min(29vw,15vh);line-height:1.13}
+ h2{font-size:min(25vw,13.2vh)}
+ .act div{font-size:min(6vw,3vh)}
+ .act p{font-size:10px}
+ .arr{min-width:auto;border:0}
+ .advance{gap:6px}
+ nav{gap:0;bottom:40px}
+ .track{width:50vw}
+ footer{bottom:max(1.3vh,env(safe-area-inset-bottom))}
+ header{top:max(1.3vh,env(safe-area-inset-top))}
+ time{font-size:14px}
+ .seal svg{width:32px}
+}
+@media (max-height:520px){header{top:0}footer{bottom:0}.act div{font-size:20px}h1,h2{font-size:min(15vw,31vh)}}
+canvas{mask-image:linear-gradient(to bottom,rgba(0,0,0,calc(1 - var(--fade,0))) 4%,#000 18%,#000 82%,rgba(0,0,0,calc(1 - var(--fade,0))) 96%)}
+@media(max-aspect-ratio:1/1){canvas{mask-image:linear-gradient(to bottom,rgba(0,0,0,calc(1 - var(--fade,0))) 31%,#000 45%,#000 78%,rgba(0,0,0,calc(1 - var(--fade,0))) 90%)}}
+footer nav,.advance{display:none}
+footer time{margin-left:auto}
+.intro{top:0;left:0;translate:none;text-align:center;width:100%;height:100%}
+.intro h1,.intro p,.intro div{position:absolute;width:100%;margin:0;left:0;translate:0 -50%}
+.intro h1{top:19%;font-size:min(18vh,22vw);letter-spacing:-.06em}
+.intro p{top:6.5%;letter-spacing:.23em}
+.intro div{top:91%;font-size:min(3.6vh,5.75vw)}
+body{background:#f9efde}
+.seal{display:none}
+@media (max-aspect-ratio:1/1){
+ .intro h1{font-size:min(31vw,17vh);top:22%}
+ .intro div{top:86%}
+}
+@media(max-height:500px){.intro p{display:none}.intro h1{top:18%}.intro div{font-size:18px}}

@@ -1,0 +1,35 @@
+@font-face{font-family:Reed;src:url('reed.ttf') format('truetype');font-display:swap}
+html{scrollbar-width:none;background:#f8f6ef;color:#171816}
+body{margin:0;height:420vh}
+main{position:fixed;inset:0;overflow:hidden;font-family:Reed,serif;text-align:center}
+main:after{content:'';position:absolute;inset:0;background:url(paper.webp);opacity:.84;mix-blend-mode:multiply;pointer-events:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply}
+a{position:absolute;left:4vw;top:3.5vh;padding:.65rem .5rem;font:14px Arial,sans-serif;letter-spacing:-.02em;color:inherit;text-decoration:none;background:radial-gradient(closest-side,#f8f6ef 30%,transparent 100%);box-shadow:none}
+a:hover{text-decoration:underline}
+.seal{position:absolute;top:3.5vh;right:4vw}
+section,p{position:absolute;left:0;width:100%;margin:0;top:32%;translate:0 -50%}
+h1{font-size:min(24vw,34vh);letter-spacing:-.062em;font-weight:400;line-height:1;margin:0 0 .11em}
+small{font:500 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.3em}
+p{opacity:0;font:400 clamp(38px,5vw,110px)/1.07 Reed,serif;letter-spacing:-.028em;top:50%}
+p+p{top:26%}
+@media(max-aspect-ratio:1/1){h1{font-size:38vw}small{font-size:9px}.seal{width:24px;right:6vw}p{font-size:10vw}}
+@media(max-height:500px){p{font-size:9vh}h1{font-size:32vh}small{font-size:8px}}
+p:first-of-type{top:57%}
+canvas{mask-image:linear-gradient(to bottom,transparent 1%,#000 15%)}
+a{background:none;text-shadow:0 0 7px #f8f6ef,0 0 3px #f8f6ef}
+@media(max-aspect-ratio:3/4){small{font-size:8px}p:first-of-type{top:58%}}
+html{background:#edf1ec;color:#162739}
+canvas{filter:sepia(.4) hue-rotate(159deg) saturate(1.5) brightness(1.13);mask-image:none}
+main:after{opacity:.52}
+#title{left:8%;top:30%;width:auto;text-align:left;display:flex;align-items:flex-start;gap:2vw;flex-direction:row-reverse}
+h1{font-size:min(16vw,21vh);margin:0;letter-spacing:-.08em}
+small{writing-mode:vertical-rl;transform:rotate(180deg);align-self:center;white-space:nowrap;letter-spacing:.21em;font-size:clamp(9px,.72vw,12px);padding-left:12px;border-left:1px solid}
+.seal{top:5%;right:5%;stroke:#173e60}
+a{left:4.7%;top:4%;color:#142d46}
+@media(max-aspect-ratio:1/1){
+ #title{left:7%;top:29%;gap:4vw}
+ h1{font-size:25vw}
+ small{font-size:8px;letter-spacing:.15em;padding-left:7px}
+}
+
+canvas{background:#fff}

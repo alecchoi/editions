@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Editions — Interactive websites</title>
+<meta name="description" content="A growing collection of interactive websites. Discover running, ink painting, pixel music, desert travel and more.">
+<meta name="theme-color" content="#f6f5f1">
+<link rel="icon" href="./assets/mark.svg">
+<link rel="preload" href="./assets/inter-tight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="./index.css?v=4">
+<script defer src="./index.js?v=4"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+ <symbol id="open" viewBox="0 0 40 40"><path fill="none" stroke="currentColor" stroke-width="3.5" d="M5 35 34 6M6 6h28v28"/></symbol>
+ <symbol id="plus" viewBox="0 0 20 20"><path stroke="currentColor" stroke-width="1.7" d="M1 10H19M10 1V19"/></symbol>
+</svg>
+<header>
+ <h1><img src="./assets/mark.svg" alt="">Editions</h1>
+ <button id="info" aria-haspopup="dialog">About <svg aria-hidden="true"><use href="#plus"/></svg></button>
+</header>
+<main>
+ <nav aria-label="All websites">
+  <h2>Site index</h2>
+  <a href="./negative-split/" data-site="negative-split" class="current">Negative Split<svg aria-hidden="true"><use href="#open"/></svg></a>
+  <a href="./inkfall/" data-site="inkfall">Inkfall<svg aria-hidden="true"><use href="#open"/></svg></a>
+  <a href="./cloud-control/" data-site="cloud-control">Cloud Control<svg aria-hidden="true"><use href="#open"/></svg></a>
+  <a href="./elsewhere/" data-site="elsewhere">Elsewhere<svg aria-hidden="true"><use href="#open"/></svg></a>
+  <a href="./strata/" data-site="strata">Strata<svg aria-hidden="true"><use href="#open"/></svg></a>
+  <a href="./after-hours/" data-site="after-hours">After Hours<svg aria-hidden="true"><use href="#open"/></svg></a>
+  <a href="./refraction/" data-site="refraction">Refraction<svg aria-hidden="true"><use href="#open"/></svg></a>
+  <a href="./anthesis/" data-site="anthesis">Anthesis<svg aria-hidden="true"><use href="#open"/></svg></a>
+ </nav>
+ <div id="showcase">
+  <a id="sleeves" href="./negative-split/" aria-label="Visit Negative Split" tabindex="-1" draggable="false">
+   <div class="stack" aria-hidden="true">
+    <article data-pos="0" style="background:#ff5329;color:#151215">
+     <small>ED / 01<span>CADENCE</span></small>
+     <img src="./assets/negative-split.svg" alt="">
+     <svg viewBox="0 0 920 180"><text x="0" y="146" textLength="910" lengthAdjust="spacingAndGlyphs">Negative Split</text></svg>
+    </article>
+    <article data-pos="1" style="background:#e5e1ce;color:#142639">
+     <small>ED / 02<span>CURRENT</span></small>
+     <img src="./assets/inkfall.svg" alt="">
+     <svg viewBox="0 0 920 180"><text x="0" y="146" textLength="910" lengthAdjust="spacingAndGlyphs">Inkfall</text></svg>
+    </article>
+    <article data-pos="2" style="background:#312288;color:#eff5ff">
+     <small>ED / 03<span>SIGNAL</span></small>
+     <img src="./assets/cloud-control.svg" alt="">
+     <svg viewBox="0 0 920 180"><text x="0" y="146" textLength="910" lengthAdjust="spacingAndGlyphs">Cloud Control</text></svg>
+    </article>
+    <article data-pos="3" style="background:#f5adcf;color:#6a1824">
+     <small>ED / 04<span>PASSAGE</span></small>
+     <img src="./assets/elsewhere.svg" alt="">
+     <svg viewBox="0 0 920 180"><text x="0" y="146" textLength="910" lengthAdjust="spacingAndGlyphs">Elsewhere</text></svg>
+    </article>
+    <article data-pos="back" style="background:#1b2928;color:#eeff56">
+     <small>ED / 05<span>ALTITUDE</span></small>
+     <img src="./assets/strata.svg" alt="">
+     <svg viewBox="0 0 920 180"><text x="0" y="146" textLength="910" lengthAdjust="spacingAndGlyphs">Strata</text></svg>
+    </article>
+    <article data-pos="back" style="background:#451026;color:#ffb9a0">
+     <small>ED / 06<span>STEREO</span></small>
+     <img src="./assets/after-hours.svg" alt="">
+     <svg viewBox="0 0 920 180"><text x="0" y="146" textLength="910" lengthAdjust="spacingAndGlyphs">After Hours</text></svg>
+    </article>
+    <article data-pos="back" style="background:#c4e7fc;color:#191444">
+     <small>ED / 07<span>SPECTRUM</span></small>
+     <img src="./assets/refraction.svg" alt="">
+     <svg viewBox="0 0 920 180"><text x="0" y="146" textLength="910" lengthAdjust="spacingAndGlyphs">Refraction</text></svg>
+    </article>
+    <article data-pos="back" style="background:#194528;color:#f6d2fb">
+     <small>ED / 08<span>BLOOM</span></small>
+     <img src="./assets/anthesis.svg" alt="">
+     <svg viewBox="0 0 920 180"><text x="0" y="146" textLength="910" lengthAdjust="spacingAndGlyphs">Anthesis</text></svg>
+    </article>
+   </div>
+  </a>
+ </div>
+</main>
+
+<dialog aria-labelledby="about">
+ <div><h2 id="about">About Editions</h2><button aria-label="Close" id="close"><svg aria-hidden="true"><use href="#plus"/></svg></button></div>
+ <p>Eight experiments in motion and sound, inspired by print design. Follow a runner’s stride, trace a river of ink or listen to a mountain landscape.</p>
+ <p>Pick a title to enter. Scroll at your own pace and use <b>All sites</b> to come back. Cloud Control, Strata and After Hours are best with headphones.</p>
+ <div class="colophon">Editions &nbsp; / &nbsp; Volumes 01 + 02 <span>2026</span></div>
+</dialog>
+</body></html>

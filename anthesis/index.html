@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="bloom.webp"><title>Anthesis — A floral clock</title>
+<meta name="description" content="A botanical time study in three movements. Follow a dahlia from first light to dusk.">
+<meta name="theme-color" content="#f9efde">
+<link rel="preload" href="bloom.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="paper.css?v=3">
+<script src="garden.js?v=3" defer></script>
+</head>
+<body>
+<main>
+<canvas aria-hidden="true"></canvas>
+<header>
+<a href="../#anthesis"><span>←</span> All sites</a>
+<div class="seal" aria-label="Botanical studies"><svg viewBox="-20 -20 40 40" width="40" height="40" fill="none" stroke="currentColor" aria-hidden="true"><defs><ellipse id="petal" rx="4" ry="18"/></defs><use href="#petal"/><use href="#petal" transform="rotate(30)"/><use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(150)"/></svg></div>
+<button class="lens" aria-pressed="false" aria-label="Magnify flower"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22M6.5 10H13.5 M10 6.5V13.5"/></svg><span>Loupe</span></button>
+</header>
+<section class="act intro">
+<p>A floral clock</p>
+<h1>Anthesis</h1>
+<div>A day in the life of a dahlia.</div>
+</section>
+<section class="act full">
+<p>Fig. 02 <i></i> Full sun</p>
+<h2>In bloom</h2>
+<div>Each petal is a flower of its own.</div>
+</section>
+<section class="act end">
+<p>Fig. 03 <i></i> Last light</p>
+<h2>Afterglow</h2>
+<div>The sun slips through the petals.</div>
+</section>
+<footer>
+<button class="advance"><span class="arr">↓</span><span class="verb">Scroll to bloom</span></button>
+<nav aria-label="Time of day">
+<button data-time="0" aria-label="Dawn"><svg viewBox="0 0 26 26"><path d="M2 17h22m-18 4h14M7 17a6 6 0 1 1 12 0M13 4v4M3 9l3 3m17-3l-3 3"/></svg></button>
+<div class="track"><input type="range" min="0" max="1000" value="0" aria-label="Scrub through the day" /></div>
+<button data-time="1" aria-label="Twilight"><svg viewBox="0 0 26 26"><path d="M12 4A9.2 9.2 0 1 0 22 17A10 10 0 0 1 12 4Z"/></svg></button>
+</nav>
+<time>06∶00</time>
+</footer>
+</main>
+</body>
+</html>
