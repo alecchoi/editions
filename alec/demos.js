@@ -94,6 +94,7 @@ for(const b of document.querySelectorAll('.launch'))b.onclick=async()=>{
  dialog.showModal()
  if(i===1)load('detector/dog.webp')
  if(i===2){
+   $("#next").hidden=true;for(const btn of document.querySelectorAll("#choices button"))btn.disabled=true
   try{records??=await (await fetch('deals.json')).json();deal()}
   catch{$('#verdict').textContent='Unable to load listings. Reopen to retry.'}
  }
