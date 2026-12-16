@@ -70,3 +70,11 @@ button{padding:10px 12px;font-size:13px}
 }
 @media(max-width:410px){.hero,.panel{padding:18px}button{padding:10px 9px}.hero{gap:32px;min-height:338px}#track{bottom:-8%;right:-44%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.units{display:flex;padding:4px;background:#e4e6ed;border-radius:32px}
+.units button{min-width:52px;font-size:16px}
+.units [aria-pressed=true]{background:var(--blue)}
+.notice a,details p a{display:inline;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+#week{font-variant-numeric:tabular-nums}
+#split{display:inline-block;background:#12162eeb;padding:3px 6px 3px 0}
+#report .line{flex-wrap:wrap}
+@media(max-width:410px){h1{font-size:52px}.units button{min-width:41px}#split{font-size:16px}}
