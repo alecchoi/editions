@@ -154,7 +154,7 @@ details a{text-decoration:underline;text-underline-offset:4px}
 #editions .title{grid-column:1/-1}
 #editions .copy{margin:0}
 #editions .deck{grid-row:2;grid-column:2}
-#experience,#education,#running,#contact{margin:58px 0}
+#experience,#running,#contact{margin:58px 0}
 .record{display:grid;grid-template-columns:18% 32% 1fr;gap:2%;border-top:1px solid var(--line);padding:22px 0;line-height:1.5}
 .record small{padding-top:6px}
 .record h3{font-size:21px;letter-spacing:-.04em}
@@ -191,21 +191,22 @@ details a{text-decoration:underline;text-underline-offset:4px}
 #times div{grid-template-columns:94px 1fr 65px;gap:6px;font-size:13px}
 #times b{font-size:14px}
 @media(max-width:420px){.ticks span:nth-child(even){visibility:hidden}}
-#experience,#education,#running,#contact,#stride{margin:38px 0}
+#experience,#running,#contact,#stride{margin:38px 0}
 .race{height:218px}
 #contact .title{flex-wrap:wrap;gap:8px}
 }
+.title a,details a,footer a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 </style>
 <header id="top"><a class="logo" href="#top" aria-label="Home"><svg viewBox="0 0 62 34" fill="none" stroke="#1847d5" stroke-width="3"><rect x="2" y="2" width="58" height="30" rx="15"/><rect x="8" y="8" width="46" height="18" rx="9"/><rect x="14" y="14" width="34" height="6" rx="3"/></svg><span>New Jersey</span></a>
 <nav><a href="#fit">Projects</a><a href="#experience">Experience</a><a href="#running">Running</a><a href="#contact">Contact</a></nav></header>
 <main>
 <section class="hero"><div><h1 aria-label="Alec Choi.">Alec Choi<span>.</span></h1>
-<p class="intro">I’m a software developer and distance runner studying computer science at Rutgers. I build tools for runners, including <a href="https://fitledger.run/">Fit Ledger</a>.</p><div class="social"><a href="Alec-Choi-Resume.pdf?v=2">Résumé PDF</a><a href="https://www.linkedin.com/in/alecchoi/">LinkedIn</a><a href="https://github.com/alecchoi">GitHub</a></div></div>
+<p class="intro">I’m a software developer and distance runner. I build tools for runners, including <a href="https://fitledger.run/">Fit Ledger</a>.</p><div class="social"><a href="Alec-Choi-Resume.pdf?v=2">Résumé PDF</a><a href="https://www.linkedin.com/in/alecchoi/">LinkedIn</a><a href="https://github.com/alecchoi">GitHub</a></div></div>
 <a class="print" href="https://fitledger.run/"><img src="blocks.webp" alt="Runner’s shoes at the starting blocks"><div class="caption">NEGATIVE SPLIT <span>ED. 01</span></div>
 <svg class="stamp" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="arc" d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1 -72 0"/></defs><circle cx="50" cy="50" r="48" stroke="currentColor" fill="#f8f7f1" stroke-width="2"/><text font-family="DM" font-weight="700" font-size="11" fill="currentColor"><textPath href="#arc" textLength="225">NEW JERSEY • RUNNING • NEW JERSEY • </textPath></text><path d="M21 59L40 38H51L32 59ZM37 59L56 38H67L48 59ZM53 59L72 38H83L64 59Z" fill="currentColor"/></svg></a>
 </section>
 <div class="columns">
-<section id="fit"><div class="title"><h2>Fit Ledger</h2><a href="https://fitledger.run/">Visit site <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16"><path d="M1 15L15 1M2 1H15V14" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+<section id="fit"><div class="title"><h2>Fit Ledger</h2><a href="https://fitledger.run/">Visit site</a></div>
 <a class="deck fit" href="https://fitledger.run/"><span class="fit-sheet"><img src="fit.webp" width="1080" height="590" alt="Browse the running gear catalog on Fit Ledger">
 <svg class="fit-notes" aria-hidden="true" viewBox="0 0 1080 590" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
 <path pathLength="1" style="--delay:0s" d="M338 118C189 96 24 141 56 184C84 227 440 213 427 151C422 122 343 110 247 113"/>
@@ -215,7 +216,7 @@ details a{text-decoration:underline;text-underline-offset:4px}
 </svg></span></a>
 <div class="copy"><small>Product engineering</small><p class="info">A medium in one pair of shorts can fit like a small in another. Fit Ledger lets runners compare fit notes for the exact model they’re considering.</p>
 <p class="tools">JavaScript · Cloudflare Workers · D1</p><details><summary>How I built it</summary><div><p>I organized reviews around individual products so runners can compare the same cut across sizes. I built the catalog in JavaScript and used Cloudflare Workers and D1 to handle and store fit notes.</p><p>In a usability pilot, the median time to choose a size fell by 40% compared with using retailer size charts.</p></div></details></div></section>
-<section id="stride"><div class="title"><h2>Stride</h2><a href="../stride/">Try the model <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16"><path d="M1 15L15 1M2 1H15V14" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+<section id="stride"><div class="title"><h2>Stride</h2><a href="../stride/">Try the model</a></div>
 <a class="race" href="../stride/"><div><small>NO. 01 &nbsp; / &nbsp; RACE TIMES</small><strong>Stride</strong><span>The Running Journal</span></div>
 <svg viewBox="0 0 196 102" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
 <rect x="6" y="6" width="184" height="90" rx="45"/>
@@ -224,20 +225,18 @@ details a{text-decoration:underline;text-underline-offset:4px}
 <rect x="21" y="21" width="154" height="60" rx="30"/>
 <rect x="26" y="26" width="144" height="50" rx="25"/></svg></a>
 <div class="copy"><small>Machine learning</small><p class="info">What does a 5K tell you about your marathon? Stride uses a recent result and training habits to estimate times at longer distances.</p>
-<p class="tools">Python · scikit-learn · JavaScript</p><details><summary>How I built it</summary><div><p>I used a survey of 2,303 runners to test whether training history improves a standard race formula. I trained a ridge regression on 277 respondents with qualifying 5K and marathon times and tested it on 134 others.</p><p>Mean absolute marathon error fell from 21:43 with the formula to 14:26 with the model. The runners reported their own times. I exported the coefficients so the calculator runs in your browser.</p><a href="https://github.com/alecchoi/editions/blob/main/stride/race_train.py">View training code ↗</a></div></details></div></section>
-</div><section id="editions"><div class="title"><h2>Editions</h2><a href="https://alecchoi.github.io/editions/">Visit site <svg aria-hidden="true" style="width:.75em;height:.75em" viewBox="0 0 16 16"><path d="M1 15L15 1M2 1H15V14" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+<p class="tools">Python · scikit-learn · JavaScript</p><details><summary>How I built it</summary><div><p>I used a survey of 2,303 runners to test whether training history improves a standard race formula. I trained a ridge regression on 277 respondents with qualifying 5K and marathon times and tested it on 134 others.</p><p>Mean absolute marathon error fell from 21:43 with the formula to 14:26 with the model. The runners reported their own times. I exported the coefficients so the calculator runs in your browser.</p><a href="https://github.com/alecchoi/editions/blob/main/stride/race_train.py">View training code</a></div></details></div></section>
+</div><section id="editions"><div class="title"><h2>Editions</h2><a href="https://alecchoi.github.io/editions/">Visit site</a></div>
 <a class="deck" href="https://alecchoi.github.io/editions/" aria-label="Explore Editions"><span class="card">Anthesis</span><span class="card">Negative Split</span><span class="card">Strata</span></a>
 <div class="copy"><small>Creative development</small><p class="info">My sketchbook for the web. Eight experiments with scrolling, sound and typography, arranged like a stack of record sleeves.</p>
-<p class="tools">HTML · CSS · JavaScript</p><details><summary>How I built it</summary><div><p>I wanted flipping through the collection to feel as tactile as browsing records. I mapped each title to a cover and animated the stack with the Web Animations API.</p><p>If you move quickly between titles, each cover picks up from its current position. Keyboard focus also changes the cover, and reduced motion skips the transitions.</p><a href="https://github.com/alecchoi/editions/blob/main/index.js">View interaction code ↗</a></div></details></div></section>
+<p class="tools">HTML · CSS · JavaScript</p><details><summary>How I built it</summary><div><p>I wanted flipping through the collection to feel as tactile as browsing records. I mapped each title to a cover and animated the stack with the Web Animations API.</p><p>If you move quickly between titles, each cover picks up from its current position. Keyboard focus also changes the cover, and reduced motion skips the transitions.</p><a href="https://github.com/alecchoi/editions/blob/main/index.js">View interaction code</a></div></details></div></section>
 
 <section id="experience">
-<div class="title"><h2>Experience</h2><a href="Alec-Choi-Resume.pdf?v=2">Résumé PDF ↗</a></div>
+<div class="title"><h2>Experience</h2><a href="Alec-Choi-Resume.pdf?v=2">Résumé PDF</a></div>
 <div class="record"><small>Jun – Aug 2026</small><div><h3>Bank of America</h3>Global Technology Summer Analyst (Business Analyst)</div><p>I co-developed an AI merge checker in VS Code that summarized pull requests and flagged risky changes for developer approval. I also built a Copilot Studio agent that cut onboarding prep for reliability engineers from days to minutes.</p></div>
 <div class="record"><small>Jun – Aug 2025</small><div><h3>UPS</h3>Software Engineering Intern</div><p>I built a .NET MAUI viewer for 8 GB logs using memory-mapped I/O and trained a Vertex AI model on about 87,000 records to predict pickup windows.</p></div>
 <div class="record"><small>Jun 2024 – Apr 2025</small><div><h3>Zelis Healthcare</h3>Business Intelligence Intern</div><p>I redesigned more than ten reports with Power BI, SSRS and Snowflake, and optimized SQL queries to cut execution time by 30%.</p></div>
 </section>
-<section id="education"><div class="title"><h2>Education</h2></div>
-<div class="record"><small>Expected Dec 2026</small><div><h3>Rutgers University</h3>New Brunswick · B.S. in Computer Science</div><p>Dean’s List, Fall 2023 – Spring 2026. My coursework includes machine learning, software methodology and data management for data science.</p></div></section>
 <section id="running"><div class="title"><h2>Off the Clock</h2><small>26.2 MI</small></div>
 <div class="goal">
 <div><h3>Chasing a <em>sub-3</em> marathon.</h3>
@@ -261,9 +260,9 @@ details a{text-decoration:underline;text-underline-offset:4px}
 </div>
 <p id="delta">At 30K, I ran 20:00 faster in Jersey City.</p>
 </div></section>
-<section id="contact"><div class="title"><h2>Get in touch</h2><a href="https://www.linkedin.com/in/alecchoi/">Connect on LinkedIn ↗</a></div>
+<section id="contact"><div class="title"><h2>Get in touch</h2><a href="https://www.linkedin.com/in/alecchoi/">Connect on LinkedIn</a></div>
 <p>Want to talk about software, running or the next thing we could build together?</p></section>
-</main><footer><span>Alec Choi · New Jersey</span><a href="#top">Back to top <span aria-hidden="true">^</span></a></footer>
+</main><footer><span>Alec Choi · New Jersey</span><a href="#top">Back to top</a></footer>
 <script>
 // Cumulative splits from NYRR and Leone Timing. The third row is an even-paced goal.
 const checkpoint = document.getElementById('checkpoint')
