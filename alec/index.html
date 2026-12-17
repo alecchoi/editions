@@ -163,17 +163,34 @@ details a{text-decoration:underline;text-underline-offset:4px}
 .goal h3{font:clamp(36px,4vw,58px)/1.1 Book;letter-spacing:-.065em;margin-bottom:16px}
 .goal em{white-space:nowrap}
 .splits{background:#e8e4da;padding:7%;transform:rotate(-1deg);border-block:2px dashed #b6ae9c}
-.splits output{display:block;font: bold clamp(20px,3vw,34px)/1.2 'Courier New',monospace;margin:18px 0}
-.splits div{display:flex;border-top:1px solid #afa999;justify-content:space-between}
-.splits button{cursor:pointer;background:none;color:inherit;border:0;padding:13px 5px;font:bold 14px DM}
-.splits [aria-pressed=true],.splits button:hover{background:var(--accent);color:white}
+.goal p+p{margin-top:14px}
+.goal b,.marks:last-child,#times div:last-child{color:var(--accent)}
+.marks{display:flex;align-items:center;justify-content:space-between;border-top:1px dashed #afa999;margin-top:16px;padding-top:16px}
+.marks span{font-weight:bold}.marks small{display:block;margin-top:4px}
+.marks b{font:bold clamp(20px,3vw,34px) monospace}
+.course{margin-top:42px}
+.course .title{padding-bottom:4px}
+.course h3{font-size:22px;letter-spacing:-.04em}
+.course p{margin:8px 0;color:#51534f;line-height:1.5}
+#checkpoint{margin:10px 0 0;height:36px;cursor:ew-resize}
+.ticks{display:flex;justify-content:space-between;font:12px monospace;margin:0 8px;position:relative;height:34px}
+.ticks span{width:0;display:grid;justify-content:center}
+.ticks span:last-child{justify-content:end}
+#times div{display:grid;grid-template-columns:125px 1fr 85px;align-items:center;gap:14px;margin:12px 0}
+#times b{text-align:right;font: bold 17px monospace}
+#times i{height:8px;background:currentColor;transform:scaleX(var(--length));transform-origin:left;transition:transform .35s}
+#times div:first-child i{opacity:.42}
+#delta{font-style:italic}
 @media(prefers-reduced-motion:no-preference){details[open] div{animation:unfold .35s ease-out}@keyframes unfold{from{opacity:0;transform:translateY(-7px)}}}
 @media(max-width:760px){
 #editions,.record,.goal{display:block}
 #editions .copy,.copy{margin-top:16px}
 .record h3{margin-top:5px}.record p{margin-top:10px}
 .splits{margin:24px 2px;padding:6%}
-.splits button{font-size:12px;padding:12px 3px}
+.ticks{font-size:10px}
+#times div{grid-template-columns:94px 1fr 65px;gap:6px;font-size:13px}
+#times b{font-size:14px}
+@media(max-width:420px){.ticks span:nth-child(even){visibility:hidden}}
 #experience,#education,#running,#contact,#stride{margin:38px 0}
 .race{height:218px}
 #contact .title{flex-wrap:wrap;gap:8px}
@@ -215,30 +232,60 @@ details a{text-decoration:underline;text-underline-offset:4px}
 
 <section id="experience">
 <div class="title"><h2>Experience</h2><a href="Alec-Choi-Resume.pdf?v=2">Résumé PDF ↗</a></div>
-<div class="record"><small>Jun – Aug 2026</small><div><h3>Bank of America</h3>Global Technology Summer Analyst (Business Analyst)</div><p>I built a Copilot Studio agent that turned downtime and latency requirements into documents for reliability engineers, cutting onboarding prep from days to minutes.</p></div>
+<div class="record"><small>Jun – Aug 2026</small><div><h3>Bank of America</h3>Global Technology Summer Analyst (Business Analyst)</div><p>I co-developed an AI merge checker in VS Code that summarized pull requests and flagged risky changes for developer approval. I also built a Copilot Studio agent that cut onboarding prep for reliability engineers from days to minutes.</p></div>
 <div class="record"><small>Jun – Aug 2025</small><div><h3>UPS</h3>Software Engineering Intern</div><p>I built a .NET MAUI viewer for 8 GB logs using memory-mapped I/O and trained a Vertex AI model on about 87,000 records to predict pickup windows.</p></div>
 <div class="record"><small>Jun 2024 – Apr 2025</small><div><h3>Zelis Healthcare</h3>Business Intelligence Intern</div><p>I redesigned more than ten reports with Power BI, SSRS and Snowflake, and optimized SQL queries to cut execution time by 30%.</p></div>
 </section>
 <section id="education"><div class="title"><h2>Education</h2></div>
 <div class="record"><small>Expected Dec 2026</small><div><h3>Rutgers University</h3>New Brunswick · B.S. in Computer Science</div><p>Dean’s List, Fall 2023 – Spring 2026. My coursework includes machine learning, software methodology and data management for data science.</p></div></section>
 <section id="running"><div class="title"><h2>Off the Clock</h2><small>26.2 MI</small></div>
-<div class="goal"><div><h3>Chasing a <em>sub-3</em> marathon.</h3><p>I’m aiming to run 42.195 km in under three hours. Here’s what that looks like at an even pace, one checkpoint at a time.</p></div>
-<div class="splits"><small>Target splits &nbsp; / &nbsp; 2:59:59</small>
-<output id="target" aria-live="polite">Halfway · 1:30:00</output>
-<div role="group" aria-label="Marathon checkpoints">
-<button data-km="5">5K</button><button data-km="10">10K</button><button data-km="21.0975" aria-pressed="true">Halfway</button><button data-km="30">30K</button><button data-km="42.195">Finish</button>
-</div></div></div></section>
+<div class="goal">
+<div><h3>Chasing a <em>sub-3</em> marathon.</h3>
+<p>In New York, I crossed halfway in 1:50:24. I ran the second half 2:20 faster. Five months later, across the Hudson in Jersey City, I took <b>27:03</b> off my finish time.</p>
+<p>By 30K, I was exactly 20 minutes ahead of my New York time. Now I’m chasing the next <b>11:26</b>. That’s about 26 seconds a mile.</p></div>
+<div class="splits">
+<small>My race log &nbsp; / &nbsp; 42.195 km</small>
+<div class="marks"><span>New York City<small>Nov 2, 2025</small></span><b>3:38:28</b></div>
+<div class="marks"><span>Jersey City<small>Apr 19, 2026</small></span><b>3:11:25</b></div>
+<div class="marks"><span>Sub-3<small>Next goal</small></span><b>2:59:59</b></div>
+</div></div>
+<div class="course">
+<div class="title"><h3>Race by race</h3><output id="marker" for="checkpoint">30K</output></div>
+<p>Drag along the course to compare my official splits with an even-paced sub-3 goal.</p>
+<input id="checkpoint" type="range" min="0" max="8" value="5" aria-label="Course checkpoint" aria-valuetext="30K">
+<div class="ticks" aria-hidden="true"><span>5K</span><span>10K</span><span>15K</span><span>20K</span><span>25K</span><span>30K</span><span>35K</span><span>40K</span><span>Finish</span></div>
+<div id="times" aria-live="polite">
+<div>NYC ’25<i></i><b>2:36:09</b></div>
+<div>Jersey City ’26<i></i><b>2:16:09</b></div>
+<div>Goal pace<i></i><b>2:07:58</b></div>
+</div>
+<p id="delta">At 30K, I ran 20:00 faster in Jersey City.</p>
+</div></section>
 <section id="contact"><div class="title"><h2>Get in touch</h2><a href="https://www.linkedin.com/in/alecchoi/">Connect on LinkedIn ↗</a></div>
 <p>Want to talk about software, running or the next thing we could build together?</p></section>
 </main><footer><span>Alec Choi · New Jersey</span><a href="#top">Back to top <span aria-hidden="true">^</span></a></footer>
 <script>
-const checkpoints = document.querySelectorAll('.splits button')
-checkpoints.forEach(button => button.onclick = () => {
-  checkpoints.forEach(b => b.setAttribute('aria-pressed', b === button))
-  const seconds = Math.round(10799 * Number(button.dataset.km) / 42.195)
-  const time = new Date(seconds * 1000).toISOString().slice(11,19).replace(/^0:?/, '')
-  document.getElementById('target').textContent = button.textContent + ' · ' + time.replace(/^0:/,'')
-})
+// Cumulative splits from NYRR and Leone Timing. The third row is an even-paced goal.
+const checkpoint = document.getElementById('checkpoint')
+const nyc = ['27:31','53:49','1:19:31','1:44:42','2:10:52','2:36:09','3:02:06','3:27:50','3:38:28']
+const jersey = ['23:42','46:22','1:08:55','1:30:56','1:53:17','2:16:09','2:39:04','3:01:43','3:11:25']
+const seconds = text => text.split(':').reduce((n,x)=>n*60+Number(x),0)
+const clock = n => new Date(n*1000).toISOString().slice(11,19).replace(/^00:|^0/,'')
+function showSplit(){
+  const i = Number(checkpoint.value)
+  const km = i===8 ? 42.195 : (i+1)*5
+  const label = i===8 ? 'Finish' : km+'K'
+  const times = [seconds(nyc[i]), seconds(jersey[i]), Math.round(10799*km/42.195)]
+  document.getElementById('marker').textContent=label
+  checkpoint.setAttribute('aria-valuetext',label)
+  document.querySelectorAll('#times div').forEach((row,j)=>{
+    row.querySelector('b').textContent=clock(times[j])
+    row.querySelector('i').style.setProperty('--length',times[j]/times[0])
+  })
+  document.getElementById('delta').textContent='Jersey City was '+clock(times[0]-times[1])+' faster than NYC '+(i===8?'at the finish.':'at '+label+'.')
+}
+checkpoint.oninput=showSplit
+showSplit()
 if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
   // Keep the complete heading in the accessibility tree and reserve its full width.
   const heading = document.querySelector('h1')
