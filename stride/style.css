@@ -185,3 +185,13 @@ input[type=range]::-moz-range-thumb{width:14px;height:24px;background:var(--blue
 @media(max-width:1020px){.range strong{font-size:20px}}
 @media(max-width:540px){.range strong{font-size:clamp(15px,4.6vw,20px)}}
 @media(max-width:370px){#track{right:2%;width:23%}}
+#run,#research{border-top:3px double var(--ink);padding:24px 0;margin:38px 0}
+#run h2,#research h2{margin-top:8px}
+.readings,.studies{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:16px}
+.readings label{display:block}
+.readings input{display:block;height:48px;background:transparent;border:0;border-bottom:2px solid var(--ink);font:bold 20px monospace;color:var(--blue);cursor:text}
+.studies a{border-top:1px solid var(--ink);padding:18px 0}
+.studies a:hover{color:var(--blue);text-decoration:none}
+#cost:not(:empty){margin-top:10px;font:16px monospace}
+#caution{color:var(--blue);font-weight:bold}
+@media(max-width:700px){.readings,.studies{grid-template-columns:1fr;gap:4px}}

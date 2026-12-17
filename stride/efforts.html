@@ -7,8 +7,8 @@
 </head><body>
 <header><a href="../alec/">← Alec Choi</a><nav><a href="#report">Model results</a><a href="https://github.com/alecchoi/editions/tree/main/stride">Source <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16"><path d="M1 15L15 1M2 1H15V14" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></nav></header>
 <main>
-<div class="mast"><h1>Stride</h1><div class="issue"><i>The Running Journal</i><small>No. 03 &nbsp; / &nbsp; Training logs</small></div><div class="units" role="group" aria-label="Distance units"><button data-unit="mi" aria-label="Miles">mi</button><button data-unit="km" aria-label="Kilometers">km</button></div></div>
-<div class="modes"><a href="./">Race times</a><a href="linked/">Marathon + HR</a><a href="./#wear">Sensor lab</a><a href="efforts.html" aria-current="page">Training logs</a></div><p class="notice"><a href="https://www.kaggle.com/datasets/mexwell/long-distance-running-dataset">Public running data · 2019</a> &nbsp; Estimates reflect recorded daily efforts, including training runs. Official race times may differ.</p>
+<div class="mast"><h1>Stride</h1><div class="issue"><i>The Running Journal</i><small>Research &nbsp; / &nbsp; Training logs</small></div><div class="units" role="group" aria-label="Distance units"><button data-unit="mi" aria-label="Miles">mi</button><button data-unit="km" aria-label="Kilometers">km</button></div></div>
+<p class="notice"><a href="./">← Runner profile</a> &nbsp; / &nbsp; <a href="./#research">Research</a></p><p class="notice"><a href="https://www.kaggle.com/datasets/mexwell/long-distance-running-dataset">Public running data · 2019</a> &nbsp; Estimates reflect recorded daily efforts, including training runs. Official race times may differ.</p>
 <div id="loading" role="status">Loading the models…</div>
 <div id="lab" hidden>
 <div class="top">
@@ -16,16 +16,16 @@
 <svg id="track" viewBox="0 0 400 400" aria-hidden="true"></svg>
 <div class="tabs" aria-label="Run distance"><button aria-pressed="true">5K</button><button aria-pressed="false">10K</button><button aria-pressed="false">Half marathon</button></div>
 <div class="forecast" aria-live="polite">
-<small>Estimated run time</small><output id="finish"></output>
+<small>Estimated time on a logged day</small><output id="finish"></output>
 <span id="split"></span></div>
 <div class="range"><small>90% prediction interval</small><strong id="band"></strong></div>
 </section>
 <section class="panel">
 <div class="line"><h2>Try a scenario</h2><button id="reset">Reset</button></div>
-<p>Adjust four-week averages to see how the model responds.</p>
+<p>This estimates an ordinary logged day, which may include easy runs or multiple outings. Race effort is unknown.</p>
 <label for="volume">Weekly distance <output id="v"></output></label>
 <input id="volume" type="range" min="15" max="70" step="1">
-<label for="pace">Training pace <output id="p"></output></label>
+<label for="pace">Prior average pace <output id="p"></output></label>
 <input id="pace" type="range" min="270" max="420" step="1">
 <label for="long">Longest day per week <output id="l"></output></label>
 <input id="long" type="range" min="4" max="32" step="1">

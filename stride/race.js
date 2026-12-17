@@ -4,8 +4,8 @@ const clock=n=>{
  n=Math.round(n)
  return [Math.floor(n/3600),Math.floor(n/60)%60,n%60].slice(n<3600?1:0).map((v,i)=>i?String(v).padStart(2,'0'):v).join(':')
 }
-function render({races,sensor}){
- let unit='mi',idx=2
+function render({races}){
+ let unit='mi',idx=1
  try{if(localStorage.getItem('stride-unit')==='km')unit='km'}catch{}
  const buttons=document.querySelectorAll('.targets button')
  const units=document.querySelectorAll('[data-unit]')
@@ -18,9 +18,28 @@ function render({races,sensor}){
  function meters(id,labels,values,suffix){
   get(id).innerHTML=labels.map((l,i)=>'<div class="meter"><span>'+l+'</span><b>'+values[i].toFixed(1)+suffix+'</b></div><div class="bar"><i style="width:'+values[i]/Math.max(...values)*100+'%"></i></div>').join('')
  }
- get('track').innerHTML=Array.from({length:18},(_,i)=>'<rect x="'+(10+i*7)+'" y="-110" width="'+(380-i*14)+'" height="'+(478-i*14)+'" rx="'+(190-i*7)+'" fill="none" stroke="'+(i===5?'#d4fc58':'#6778ff')+'" stroke-width="'+(i===5?4:1.6)+'"/>').join('')
+ let runPace=null // seconds per km, independent of display rounding
+ function compare(m,seconds,factor){
+  const per=unit==='mi'?'mile':'kilometer'
+  get('measure').textContent=per
+  get('paceUnit').textContent='/ '+unit
+  const pace=runPace*factor
+  const cost=[]
+  for(const [id,title] of [['hr','beats'],['cad','steps']]){
+   const field=get(id)
+   if(!field.validity.valid)cost.push('Check '+(id==='hr'?'heart rate':'cadence')+' ('+field.min+'–'+field.max+')')
+   else if(field.value && pace)cost.push(Math.round(val(id)*pace/60).toLocaleString('en-US')+' '+title+' per '+per)
+  }
+  get('cost').textContent=cost.join(' · ')
+  const delta=Math.round(pace)-Math.round(seconds/m.km*factor)
+  const target=['10K','half-marathon','marathon'][idx]+' estimate'
+  get('comparison').textContent=!pace ? (get('pace').value?'Enter mm:ss between 2:00 and 30:00 per km (3:13 to 48:17 per mile).':'Enter a pace to compare this run with your '+target+'.') :
+    delta===0?'Same pace as your '+target+'.':
+    clock(Math.abs(delta))+' per '+per+(delta>0?' slower':' faster')+' than your '+target+'.'+
+    (delta<0?' Check the units and effort. A shorter workout can be faster than a longer race.':'')
+ }
  function update(){
-  const m=races[idx],factor=unit==='mi'?1.609344:1
+  const m=races[idx+1],factor=unit==='mi'?1.609344:1
   const miles=1.609344/factor
   const distance=v=>Number((v*miles).toFixed(1))+' '+unit
   const time=val('time'),typical=val('volume'),peak=val('peak')
@@ -37,25 +56,19 @@ function render({races,sensor}){
   meters('bench',['Riegel formula','Race time only','Race + training'],m.scores,' s')
   get('gain').textContent='Including training reduced average error by '+(m.scores[1]-m.scores[2]).toFixed(1)+' seconds versus the race-only regression.'
   units.forEach(b=>b.setAttribute('aria-pressed',unit===b.dataset.unit))
-  display('hr','bpm',val('hr')+' bpm')
-  display('cad','spm',val('cad')+' steps/min')
-  get('sensor').textContent=clock(infer(sensor,[val('hr'),val('cad')])/miles)+' / '+unit
-  meters('scores',['Mean pace','Heart rate','HR + cadence'],sensor.scores.map(s=>s/miles),' s/'+unit)
-  get('wearTest').textContent='Trained on the first '+sensor.n+' eligible runs and tested on the next '+sensor.test+'.'
+  compare(m,seconds,factor)
+  const previous=races.slice(1,idx+1).map(r=>time*(r.km/5)**1.06*Math.exp(infer(r,x))/r.km)
+  get('caution').hidden=seconds/m.km>=Math.max(time/5,...previous)
+  get('caution').textContent='Caution: this estimate is faster per '+(unit==='mi'?'mile':'kilometer')+' than a shorter race. The separate distance models disagree for this profile. Treat this estimate as unreliable.'
  }
- function choose(i){
-  const before=races[idx].base,base=races[i].base
-  const t=get('time'),old=val('time')
+ buttons.forEach((b,i)=>b.onclick=()=>{
   idx=i
-  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
-  t.min=base===5?900:1900;t.max=base===5?2400:4800
-  if(before!==base)t.value=Math.round(old*(base/before)**1.06/5)*5
-  get('ref').textContent='Known '+base+'K time'
+  buttons.forEach((button,j)=>button.setAttribute('aria-pressed',j===i))
   update()
- }
- buttons.forEach((b,i)=>b.onclick=()=>choose(i))
+ })
  units.forEach(b=>b.onclick=()=>{
   unit=b.dataset.unit
+  if(runPace)get('pace').value=clock(runPace*(unit==='mi'?1.609344:1))
   try{localStorage.setItem('stride-unit',unit)}catch{}
   update()
  })
@@ -66,18 +79,22 @@ function render({races,sensor}){
   }
   update()
  }
- ;['hr','cad'].forEach((id,j)=>{
-  get(id).min=sensor.limits[0][j]
-  get(id).max=sensor.limits[1][j]
-  get(id).value=(sensor.limits[0][j]+sensor.limits[1][j])/2
- })
+ get('pace').oninput=()=>{
+  const parts=/^(\d{1,2}):([0-5]\d)$/.exec(get('pace').value.trim())
+  runPace=parts?(60*Number(parts[1])+Number(parts[2]))/(unit==='mi'?1.609344:1):null
+  if(runPace<119.7 || runPace>1800.3)runPace=null
+  update()
+ }
  get('reset').onclick=()=>{
-  get('time').value=races[idx].base===5?1500:3125
+  runPace=null
+  for(const id of ['hr','cad','pace'])get(id).value=''
+  get('time').value=1500
   get('volume').value=30;get('peak').value=40
   get('tempo').checked=true;get('speed').checked=false;update()
  }
- choose(idx);get('reset').click()
+ get('reset').click();buttons[idx].click()
  get('loading').hidden=true;get('lab').hidden=false
- if(location.hash==='#wear'||location.hash==='#report')get(location.hash.slice(1)).scrollIntoView()
+ if(location.hash==='#wear')location.replace('./sensor.html')
+ else if(location.hash)get(location.hash.slice(1))?.scrollIntoView()
 }
 fetch('./race.json').then(r=>r.json()).then(render).catch(()=>get('loading').textContent='Could not load the race model. Please reload.')

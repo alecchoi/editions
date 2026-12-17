@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stride — Sensor research · Alec Choi</title>
+<meta name="description" content="Explore training data and equivalent running times. Compare gradient boosting with simple baselines.">
+<link rel="stylesheet" href="style.css?v=press1"><script defer src="sensor.js"></script>
+</head><body>
+<header><a href="../alec/">← Alec Choi</a><nav><a href="./#research">Research</a><a href="https://github.com/alecchoi/editions/tree/main/stride">Source <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16"><path d="M1 15L15 1M2 1H15V14" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></nav></header>
+<main>
+<div class="mast"><h1>Stride</h1><div class="issue"><i>The Running Journal</i><small>Research / Sensor lab</small></div><div class="units" role="group" aria-label="Distance units"><button data-unit="mi" aria-label="Miles">mi</button><button data-unit="km" aria-label="Kilometers">km</button></div></div>
+<p class="notice"><a href="./">← Runner profile</a></p><section class="panel" id="wear">
+<small>Separate experiment · Garmin</small><h2>Heart rate &amp; cadence</h2>
+<p>The race survey has no sensor readings. This separate model estimates the pace of a recorded run using the same run’s average heart rate and cadence. It uses one runner’s history and does not change the race estimate.</p>
+<div class="grids">
+<div><label for="hr">Average heart rate <output id="bpm"></output></label><input type="range" id="hr">
+<label for="cad">Cadence <output id="spm"></output></label><input type="range" id="cad">
+<div class="result"><small>Estimated pace for the study runner</small><output aria-live="polite" id="sensor"></output></div></div>
+<div><h3>Average pace error</h3><div id="scores"></div><p id="wearTest"></p></div></div>
+<p><a href="https://www.kaggle.com/datasets/jeffreybraun/running-log-insight">Jeffrey Braun’s running log · CC0</a> · Sensor noise, device differences and individual variation limit generalization. Cadence is mechanically related to pace.</p></section>
+<footer><a href="../alec/">Alec Choi</a><a href="https://github.com/alecchoi/editions/blob/main/stride/race_train.py">Training code</a></footer>
+</main></body></html>
