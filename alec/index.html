@@ -72,8 +72,10 @@ h2{font-size:31px}strong{font-size:18px}.title{padding:16px 0}
 .hero>div{min-width:0}
 .run img{background:#ff5329;object-fit:contain}
 @media(max-width:480px){.hero .intro{margin-top:17vw}.social{font-size:14px}}
-.columns{margin-bottom:54px}.fit{padding:14px 5%;background:#e8e4da}.fit img{width:min(100%,372px);height:auto;object-fit:contain;box-shadow:0 6px 16px #241d1525;transition:transform .4s}.fit:hover img{transform:scale(1.04)}
-@media(max-width:760px){.fit{height:auto}.fit img{width:100%}}
+.columns{margin-bottom:54px}.fit{padding:14px 5%;background:#e8e4da}.fit-sheet{position:relative;display:block;width:min(100%,372px);box-shadow:0 6px 16px #241d1525}
+.fit img{display:block;width:100%;height:auto}
+.fit-notes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:var(--accent)}
+@media(max-width:760px){.fit{height:auto}.fit-sheet{width:100%}}
 #stride{margin-bottom:50px}
 .race{display:block;position:relative;overflow:hidden;background:#12162e;color:white;padding:36px 5%;isolation:isolate}
 .race:hover{color:white}
@@ -101,7 +103,18 @@ h2{font-size:31px}strong{font-size:18px}.title{padding:16px 0}
   @keyframes land{from{opacity:0;transform:translateY(12%) rotate(-6deg) scale(.93)}}
   .stamp{animation:press .38s .65s cubic-bezier(.2,.9,.35,1.35) backwards}
   @keyframes press{from{opacity:0;transform:rotate(-32deg) scale(1.6)}}
-  .arrive .card,.arrive.fit img{animation:deal .8s cubic-bezier(.22,.75,.22,1) backwards}
+  .fit-sheet{transition:transform .5s cubic-bezier(.22,.75,.22,1)}
+  .fit.arrive .fit-sheet{animation:deal .8s cubic-bezier(.22,.75,.22,1) backwards}
+  .fit:is(:hover,:focus-visible) .fit-sheet{transform:rotate(-2deg) scale(1.055)}
+  .fit-notes path{stroke-dasharray:1;stroke-dashoffset:1}
+  .arrive .fit-notes path{animation:draw-note .72s .7s ease-in-out forwards}
+  .arrive .fit-notes path:nth-child(2){animation-delay:1.32s}
+  .arrive .fit-notes path:nth-child(3){animation-delay:1.95s;animation-duration:.2s}
+  .arrive .fit-notes path:last-child{animation-delay:2.1s;animation-duration:.28s}
+  .fit.arrive:is(:hover,:focus-visible) path{animation-name:redraw-note;animation-delay:var(--delay)}
+  @keyframes draw-note{to{stroke-dashoffset:0}}
+  @keyframes redraw-note{to{stroke-dashoffset:0}}
+  .arrive .card{animation:deal .8s cubic-bezier(.22,.75,.22,1) backwards}
   .arrive .card:nth-child(2){animation-delay:80ms}
   .arrive .card:nth-child(3){animation-delay:160ms}
   @keyframes deal{from{opacity:0;transform:translateY(16%) rotate(-8deg) scale(.93)}}
@@ -119,7 +132,13 @@ h2{font-size:31px}strong{font-size:18px}.title{padding:16px 0}
 </section>
 <div class="columns">
 <section id="fit"><div class="title"><h2>Fit Ledger</h2><a href="https://fitledger.run/">Visit site <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16"><path d="M1 15L15 1M2 1H15V14" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
-<a class="deck fit" href="https://fitledger.run/"><img src="fit.webp" alt="Browse the running gear catalog on Fit Ledger"></a>
+<a class="deck fit" href="https://fitledger.run/"><span class="fit-sheet"><img src="fit.webp" width="1080" height="590" alt="Browse the running gear catalog on Fit Ledger">
+<svg class="fit-notes" aria-hidden="true" viewBox="0 0 1080 590" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<path pathLength="1" style="--delay:0s" d="M338 118C189 96 24 141 56 184C84 227 440 213 427 151C422 122 343 110 247 113"/>
+<path pathLength="1" style="--delay:.55s" d="M455 158C552 134 610 210 664 161C702 126 643 111 648 151S752 212 835 172"/>
+<path pathLength="1" style="--delay:1.16s" d="M801 166L839 170L814 199"/>
+<path pathLength="1" style="--delay:1.3s" d="M973 181l18 -9M977 194l25 1M971 207l17 11"/>
+</svg></span></a>
 <p class="info">A community fit guide for running gear. Look up a specific model and compare notes from runners who’ve worn it.</p></section>
 <section id="editions"><div class="title"><h2>Editions</h2><a href="https://alecchoi.github.io/editions/">Visit site <svg aria-hidden="true" style="width:.75em;height:.75em" viewBox="0 0 16 16"><path d="M1 15L15 1M2 1H15V14" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
 <a class="deck" href="https://alecchoi.github.io/editions/" aria-label="Explore Editions"><span class="card">Anthesis</span><span class="card">Negative Split</span><span class="card">Strata</span></a>
