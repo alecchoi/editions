@@ -89,7 +89,12 @@ h2{font-size:31px}strong{font-size:18px}.title{padding:16px 0}
   h1:before,.letter:after{content:"";position:absolute;top:50%;height:.77em;width:.026em;background:var(--accent);opacity:0;pointer-events:none}
   h1:before{left:.04em;transform:translateY(-46%);animation:blink 346ms steps(1) 0ms 1.5}
   .letter:after{left:calc(100% + .055em);transform:translateY(-46%);animation:ink 88ms steps(1,start) calc(520ms + var(--i)*88ms)}
-  .letter:last-child:after{animation:blink 600ms steps(1) calc(520ms + var(--i)*88ms) 2}
+  .intro .letter{position:relative;--start:calc(1400ms + var(--i)*28ms);animation:ink 1ms var(--start) backwards}
+  .intro .letter:after{height:1em;width:2px;left:calc(100% + .08em);animation:ink 28ms steps(1,start) var(--start)}
+  .intro>.letter:last-child:after{animation:blink 960ms steps(1) var(--start) infinite}
+  .intro.typing a{text-decoration:none}
+  .intro.typing a .letter{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+  .intro:focus-within .letter{animation:none}
   @keyframes ink{from{opacity:0}to{opacity:1}}
   @keyframes blink{0%{opacity:1}50%,100%{opacity:0}}
   .print{animation:land .85s cubic-bezier(.22,.75,.22,1) backwards}
@@ -136,6 +141,23 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
     letter.textContent = char
     return letter
   }))
+  // Keep the original Fit Ledger anchor and reserve the paragraph's line breaks.
+  const intro = document.querySelector('.intro')
+  const walker = document.createTreeWalker(intro, NodeFilter.SHOW_TEXT)
+  const nodes = []
+  while (walker.nextNode()) nodes.push(walker.currentNode)
+  let index = 0
+  for (const node of nodes) {
+    node.replaceWith(...Array.from(node.data, char => {
+      const letter = document.createElement('span')
+      letter.className = 'letter'
+      letter.style.setProperty('--i', index++)
+      letter.textContent = char
+      return letter
+    }))
+  }
+  intro.querySelector('a').setAttribute('aria-label', 'Fit Ledger')
+  intro.classList.add('typing')
   if ('IntersectionObserver' in window) {
     const enter = new IntersectionObserver(entries => {
       for (const entry of entries) {
