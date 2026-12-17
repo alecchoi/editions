@@ -16,7 +16,7 @@ nav{gap:32px}
 .hero{display:grid;grid-template-columns:1fr 35%;align-items:center;padding:56px 0 70px}
 h1,h2,p{margin:0}
 h1{font:clamp(90px,11vw,154px)/1.13 Book;letter-spacing:-.088em;margin-left:-.04em}
-h1 span,.intro a,.num,.out{color:var(--accent)}
+h1 span:last-child,.intro a,.num,.out{color:var(--accent)}
 .intro{font-size:clamp(20px,2vw,26px);line-height:1.45;letter-spacing:-.035em;margin-top:22px;max-width:37ch}
 .intro a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .print{width:65%;max-width:228px;justify-self:center;position:relative;display:block;transform:rotate(7deg);background:white;box-shadow:0 10px 24px #40321425,0 1px 3px #40321442;padding:10px 10px 0;transition:.5s}
@@ -82,11 +82,32 @@ h2{font-size:31px}strong{font-size:18px}.title{padding:16px 0}
 .race:hover svg{transform:rotate(40deg)}
 @media(max-width:760px){.race svg{width:80%;right:-37%;top:12%;opacity:.6}.race small{font-size:10px}.race span{font-size:14px}nav{gap:10px}.columns{margin-bottom:24px}}
 @media(max-width:370px){nav{font-size:12px;gap:8px}}
+@media(prefers-reduced-motion:no-preference){
+  h1{position:relative}
+  h1 span.letter{position:relative;color:inherit;animation:ink 1ms calc(520ms + var(--i)*88ms) backwards}
+  h1 .letter:last-child{color:var(--accent)}
+  h1:before,.letter:after{content:"";position:absolute;top:50%;height:.77em;width:.026em;background:var(--accent);opacity:0;pointer-events:none}
+  h1:before{left:.04em;transform:translateY(-46%);animation:blink 346ms steps(1) 0ms 1.5}
+  .letter:after{left:calc(100% + .055em);transform:translateY(-46%);animation:ink 88ms steps(1,start) calc(520ms + var(--i)*88ms)}
+  .letter:last-child:after{animation:blink 600ms steps(1) calc(520ms + var(--i)*88ms) 2}
+  @keyframes ink{from{opacity:0}to{opacity:1}}
+  @keyframes blink{0%{opacity:1}50%,100%{opacity:0}}
+  .print{animation:land .85s cubic-bezier(.22,.75,.22,1) backwards}
+  @keyframes land{from{opacity:0;transform:translateY(12%) rotate(-6deg) scale(.93)}}
+  .stamp{animation:press .38s .65s cubic-bezier(.2,.9,.35,1.35) backwards}
+  @keyframes press{from{opacity:0;transform:rotate(-32deg) scale(1.6)}}
+  .arrive .card,.arrive.fit img{animation:deal .8s cubic-bezier(.22,.75,.22,1) backwards}
+  .arrive .card:nth-child(2){animation-delay:80ms}
+  .arrive .card:nth-child(3){animation-delay:160ms}
+  @keyframes deal{from{opacity:0;transform:translateY(16%) rotate(-8deg) scale(.93)}}
+  .arrive.race rect{animation:trace 1.35s cubic-bezier(.3,.6,.3,1) backwards}
+  @keyframes trace{from{stroke-dasharray:0 1500}to{stroke-dasharray:1500 0}}
+}
 </style>
 <header id="top"><a class="logo" href="#top" aria-label="Home"><svg viewBox="0 0 62 34" fill="none" stroke="#1847d5" stroke-width="3"><rect x="2" y="2" width="58" height="30" rx="15"/><rect x="8" y="8" width="46" height="18" rx="9"/><rect x="14" y="14" width="34" height="6" rx="3"/></svg><span>New Jersey</span></a>
 <nav><a href="../stride/">Stride</a><a href="#fit">Fit Ledger</a><a href="#editions">Editions</a><a href="https://github.com/alecchoi">GitHub <svg aria-hidden="true" style="width:.75em;height:.75em" viewBox="0 0 16 16"><path d="M1 15L15 1M2 1H15V14" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></nav></header>
 <main>
-<section class="hero"><div><h1>Alec Choi<span>.</span></h1>
+<section class="hero"><div><h1 aria-label="Alec Choi.">Alec Choi<span>.</span></h1>
 <p class="intro">I run, build software, and experiment with web design. Right now I’m building <a href="https://fitledger.run/">Fit Ledger</a>.</p><div class="social"><a href="Alec-Choi-Resume.pdf?v=2">Résumé PDF</a><a href="https://www.linkedin.com/in/alecchoi/">LinkedIn</a><a href="https://github.com/alecchoi">GitHub</a></div></div>
 <a class="print" href="https://fitledger.run/"><img src="blocks.webp" alt="Runner’s shoes at the starting blocks"><div class="caption">NEGATIVE SPLIT <span>ED. 01</span></div>
 <svg class="stamp" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="arc" d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1 -72 0"/></defs><circle cx="50" cy="50" r="48" stroke="currentColor" fill="#f8f7f1" stroke-width="2"/><text font-family="DM" font-weight="700" font-size="11" fill="currentColor"><textPath href="#arc" textLength="225">NEW JERSEY • RUNNING • NEW JERSEY • </textPath></text><path d="M21 59L40 38H51L32 59ZM37 59L56 38H67L48 59ZM53 59L72 38H83L64 59Z" fill="currentColor"/></svg></a>
@@ -103,4 +124,28 @@ h2{font-size:31px}strong{font-size:18px}.title{padding:16px 0}
 <svg viewBox="0 0 400 300" aria-hidden="true"><rect x="10" y="-110" width="380" height="400" rx="190" fill="none" stroke="#6778ff" stroke-width="2"/><rect x="17" y="-110" width="366" height="386" rx="183" fill="none" stroke="#6778ff" stroke-width="2"/><rect x="24" y="-110" width="352" height="372" rx="176" fill="none" stroke="#6778ff" stroke-width="2"/><rect x="31" y="-110" width="338" height="358" rx="169" fill="none" stroke="#6778ff" stroke-width="2"/><rect x="38" y="-110" width="324" height="344" rx="162" fill="none" stroke="#6778ff" stroke-width="2"/><rect x="45" y="-110" width="310" height="330" rx="155" fill="none" stroke="#d4fc58" stroke-width="2"/><rect x="52" y="-110" width="296" height="316" rx="148" fill="none" stroke="#6778ff" stroke-width="2"/><rect x="59" y="-110" width="282" height="302" rx="141" fill="none" stroke="#6778ff" stroke-width="2"/><rect x="66" y="-110" width="268" height="288" rx="134" fill="none" stroke="#6778ff" stroke-width="2"/><rect x="73" y="-110" width="254" height="274" rx="127" fill="none" stroke="#6778ff" stroke-width="2"/><rect x="80" y="-110" width="240" height="260" rx="120" fill="none" stroke="#6778ff" stroke-width="2"/><rect x="87" y="-110" width="226" height="246" rx="113" fill="none" stroke="#6778ff" stroke-width="2"/><rect x="94" y="-110" width="212" height="232" rx="106" fill="none" stroke="#6778ff" stroke-width="2"/><rect x="101" y="-110" width="198" height="218" rx="99" fill="none" stroke="#6778ff" stroke-width="2"/><rect x="108" y="-110" width="184" height="204" rx="92" fill="none" stroke="#6778ff" stroke-width="2"/><rect x="115" y="-110" width="170" height="190" rx="85" fill="none" stroke="#6778ff" stroke-width="2"/><rect x="122" y="-110" width="156" height="176" rx="78" fill="none" stroke="#6778ff" stroke-width="2"/><rect x="129" y="-110" width="142" height="162" rx="71" fill="none" stroke="#6778ff" stroke-width="2"/></svg></a>
 <p class="info">Compare race times using published runner surveys, then explore heart rate and cadence in a separate Garmin experiment.</p></section>
 </main><footer><span>Alec Choi · New Jersey</span><a href="#top">Back to top <span aria-hidden="true">^</span></a></footer>
+<script>
+if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  // Keep the complete heading in the accessibility tree and reserve its full width.
+  const heading = document.querySelector('h1')
+  heading.replaceChildren(...Array.from(heading.textContent, (char, i) => {
+    const letter = document.createElement('span')
+    letter.className = 'letter'
+    letter.setAttribute('aria-hidden', 'true')
+    letter.style.setProperty('--i', i)
+    letter.textContent = char
+    return letter
+  }))
+  if ('IntersectionObserver' in window) {
+    const enter = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.classList.add('arrive')
+        enter.unobserve(entry.target)
+      }
+    }, {threshold: .15})
+    document.querySelectorAll('.deck,.race').forEach(el => enter.observe(el))
+  }
+}
+</script>
 </html>
